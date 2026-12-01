@@ -74,10 +74,10 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
                 <span class="absolute -top-1.5 -right-1.5 text-base animate-sparkle">✨</span>
             </div>
             <div>
-                <div class="flex items-center gap-2.5">
+                <div class="flex flex-wrap items-center gap-2.5">
                     <h1 class="font-black text-2xl sm:text-3xl tracking-wide text-amber-900">邦導數學教室</h1>
-                    <span class="hidden md:inline-flex items-center gap-1 bg-rose-100 text-rose-600 text-sm font-bold px-3 py-1 rounded-full border border-rose-200 animate-wiggle">
-                        <span>🎨</span> 創意遊戲展示區
+                    <span class="inline-flex items-center gap-1 bg-rose-100 text-rose-600 text-sm sm:text-base font-bold px-3.5 py-1 rounded-full border border-rose-200 animate-wiggle">
+                        <span>🌸</span> 堅持進化 靜待開花
                     </span>
                 </div>
                 <p class="text-sm sm:text-base font-bold text-amber-700/80 mt-0.5 flex items-center gap-1.5">
@@ -86,13 +86,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
-            <label class="candy-btn cursor-pointer px-5 py-3 sm:px-7 sm:py-3.5 text-base sm:text-lg bg-sky-400 hover:bg-sky-500 text-white font-black rounded-2xl border-2 border-sky-500 shadow-[0_4px_0_#0284C7] flex items-center gap-2.5">
-                <i class="fa-solid fa-cloud-arrow-up text-lg sm:text-xl"></i>
-                <span>選取檔案</span>
-                <input type="file" id="file-input" accept=".html,.htm,text/html" class="hidden" onchange="handleFileUpload(event)">
-            </label>
-        </div>
+        <input type="file" id="file-input" accept=".html,.htm,text/html" class="hidden" onchange="handleFileUpload(event)">
     </header>
 
     <!-- ==================== 2. 創作與編輯主畫面 (滿版大字體上傳區) ==================== -->

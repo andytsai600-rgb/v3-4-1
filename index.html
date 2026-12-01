@@ -65,51 +65,51 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     </div>
 
     <!-- ==================== 1. 頂部導覽列 ==================== -->
-    <header id="editor-header" class="bg-white/95 backdrop-blur-md border-b-4 border-amber-300 px-3 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm z-10 relative">
-        <div class="flex items-center gap-3 w-full sm:w-auto justify-center sm:justify-start">
+    <header id="editor-header" class="bg-white/95 backdrop-blur-md border-b-4 border-amber-300 px-4 sm:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm z-10 relative shrink-0">
+        <div class="flex items-center gap-3.5 w-full sm:w-auto justify-center sm:justify-start">
             <div class="relative shrink-0">
-                <div class="bg-gradient-to-br from-amber-400 to-orange-400 text-white w-11 h-11 sm:w-12 sm:h-12 rounded-2xl shadow-md border-2 border-white flex items-center justify-center animate-float">
-                    <i class="fa-solid fa-shapes text-xl sm:text-2xl"></i>
+                <div class="bg-gradient-to-br from-amber-400 to-orange-400 text-white w-12 h-12 sm:w-14 sm:h-14 rounded-2xl shadow-md border-2 border-white flex items-center justify-center animate-float">
+                    <i class="fa-solid fa-shapes text-2xl sm:text-3xl"></i>
                 </div>
-                <span class="absolute -top-1.5 -right-1.5 text-sm animate-sparkle">✨</span>
+                <span class="absolute -top-1.5 -right-1.5 text-base animate-sparkle">✨</span>
             </div>
             <div>
-                <div class="flex items-center gap-2">
-                    <h1 class="font-black text-xl sm:text-2xl tracking-wide text-amber-900">邦導數學教室</h1>
-                    <span class="hidden md:inline-flex items-center gap-1 bg-rose-100 text-rose-600 text-xs font-bold px-2.5 py-0.5 rounded-full border border-rose-200 animate-wiggle">
+                <div class="flex items-center gap-2.5">
+                    <h1 class="font-black text-2xl sm:text-3xl tracking-wide text-amber-900">邦導數學教室</h1>
+                    <span class="hidden md:inline-flex items-center gap-1 bg-rose-100 text-rose-600 text-sm font-bold px-3 py-1 rounded-full border border-rose-200 animate-wiggle">
                         <span>🎨</span> 創意遊戲展示區
                     </span>
                 </div>
-                <p class="text-xs sm:text-sm font-bold text-amber-700/80 mt-0.5 flex items-center gap-1">
+                <p class="text-sm sm:text-base font-bold text-amber-700/80 mt-0.5 flex items-center gap-1.5">
                     <span>💻</span> 程式碼上傳介面
                 </p>
             </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full sm:w-auto">
-            <label class="candy-btn cursor-pointer px-4 py-2.5 sm:px-5 sm:py-2.5 text-sm sm:text-base bg-sky-400 hover:bg-sky-500 text-white font-black rounded-2xl border-2 border-sky-500 shadow-[0_4px_0_#0284C7] flex items-center gap-2">
-                <i class="fa-solid fa-cloud-arrow-up text-base"></i>
+        <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+            <label class="candy-btn cursor-pointer px-5 py-3 sm:px-7 sm:py-3.5 text-base sm:text-lg bg-sky-400 hover:bg-sky-500 text-white font-black rounded-2xl border-2 border-sky-500 shadow-[0_4px_0_#0284C7] flex items-center gap-2.5">
+                <i class="fa-solid fa-cloud-arrow-up text-lg sm:text-xl"></i>
                 <span>選取檔案</span>
                 <input type="file" id="file-input" accept=".html,.htm,text/html" class="hidden" onchange="handleFileUpload(event)">
             </label>
         </div>
     </header>
 
-    <!-- ==================== 2. 創作與編輯主畫面 (單欄清爽上傳區) ==================== -->
-    <main id="editor-workspace" class="flex-1 flex flex-col items-center justify-center lg:overflow-hidden relative p-3 sm:p-6 z-10">
+    <!-- ==================== 2. 創作與編輯主畫面 (滿版大字體上傳區) ==================== -->
+    <main id="editor-workspace" class="flex-1 flex flex-col items-center justify-center min-h-0 lg:overflow-hidden relative p-3 sm:p-5 lg:p-6 z-10">
         
-        <!-- 置中寬敞的程式碼上傳與確認卡片 -->
-        <div id="drop-zone" class="w-full max-w-3xl h-[360px] sm:h-[420px] lg:h-full max-h-[600px] flex flex-col rounded-3xl border-4 border-sky-200 bg-white shadow-lg overflow-hidden relative transition-colors">
-            <div class="bg-sky-100/80 px-4 py-3 border-b-2 border-sky-200 flex items-center justify-between text-xs sm:text-sm font-bold text-sky-800 shrink-0">
-                <div class="flex items-center gap-2">
-                    <span class="bg-sky-400 text-white w-7 h-7 rounded-xl flex items-center justify-center shrink-0">
+        <!-- 滿版寬敞的程式碼上傳與確認卡片 -->
+        <div id="drop-zone" class="w-full max-w-6xl flex-1 min-h-[480px] flex flex-col rounded-3xl border-4 border-sky-200 bg-white shadow-xl overflow-hidden relative transition-colors">
+            <div class="bg-sky-100/80 px-5 sm:px-6 py-3.5 border-b-2 border-sky-200 flex items-center justify-between text-base sm:text-lg font-bold text-sky-800 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="bg-sky-400 text-white w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-lg">
                         <i class="fa-solid fa-code"></i>
                     </span>
-                    <span class="whitespace-nowrap">我的遊戲作品</span>
+                    <span class="whitespace-nowrap font-black">我的遊戲作品</span>
                 </div>
-                <div class="flex items-center gap-2">
-                    <span id="line-count" class="bg-white px-3 py-1 rounded-full text-sky-600 border border-sky-200 whitespace-nowrap">0 行</span>
-                    <button onclick="clearCode()" class="hover:text-rose-500 bg-white hover:bg-rose-50 px-3 py-1 rounded-full border border-sky-200 transition flex items-center gap-1 whitespace-nowrap" title="清空程式碼">
+                <div class="flex items-center gap-2.5">
+                    <span id="line-count" class="bg-white px-4 py-1.5 rounded-full text-sm sm:text-base text-sky-600 border border-sky-200 whitespace-nowrap font-black">0 行</span>
+                    <button onclick="clearCode()" class="hover:text-rose-500 bg-white hover:bg-rose-50 px-4 py-1.5 rounded-full text-sm sm:text-base border border-sky-200 transition flex items-center gap-1.5 whitespace-nowrap font-bold" title="清空程式碼">
                         <i class="fa-solid fa-eraser"></i> 清空
                     </button>
                 </div>
@@ -117,68 +117,68 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 
             <div id="upload-body" class="flex-1 flex flex-col min-h-0 overflow-y-auto">
 
-                <!-- 尚未上傳：大型上傳區 -->
-                <div id="empty-state" class="flex-1 flex flex-col items-center justify-center p-5 sm:p-8 text-center gap-5">
-                    <label for="file-input" class="candy-btn cursor-pointer w-full max-w-md border-4 border-dashed border-sky-300 bg-sky-50 hover:bg-sky-100 rounded-3xl p-6 sm:p-8 flex flex-col items-center gap-2">
-                        <i class="fa-solid fa-folder-open text-5xl text-sky-400"></i>
-                        <span class="text-lg sm:text-xl font-black text-sky-800">點這裡選取你的遊戲檔案</span>
-                        <span class="text-xs sm:text-sm font-bold text-sky-600">.html 檔（從 Gemini Canvas 下載的遊戲）</span>
+                <!-- 尚未上傳：大型滿版上傳區 -->
+                <div id="empty-state" class="flex-1 flex flex-col items-center justify-center p-6 sm:p-10 text-center gap-7 sm:gap-9">
+                    <label for="file-input" class="candy-btn cursor-pointer w-full max-w-2xl border-4 border-dashed border-sky-300 bg-sky-50 hover:bg-sky-100 rounded-3xl p-8 sm:p-12 flex flex-col items-center gap-3.5">
+                        <i class="fa-solid fa-folder-open text-6xl sm:text-7xl text-sky-400"></i>
+                        <span class="text-2xl sm:text-3xl font-black text-sky-800">點這裡選取你的遊戲檔案</span>
+                        <span class="text-base sm:text-lg font-bold text-sky-600">.html 檔（從 Gemini Canvas 下載的遊戲）</span>
                     </label>
-                    <ol class="text-left text-sm font-bold text-slate-600 space-y-1.5 max-w-md">
-                        <li><span class="inline-block w-6 h-6 rounded-full bg-sky-400 text-white text-center text-xs leading-6 mr-1.5">1</span>選取你的遊戲檔案（自動產生超短網址）</li>
-                        <li><span class="inline-block w-6 h-6 rounded-full bg-amber-400 text-white text-center text-xs leading-6 mr-1.5">2</span>可按【先試玩一下】確認遊戲沒問題</li>
-                        <li><span class="inline-block w-6 h-6 rounded-full bg-emerald-400 text-white text-center text-xs leading-6 mr-1.5">3</span>點【複製短網址】直接貼到 Padlet 交作業！</li>
+                    <ol class="text-left text-base sm:text-xl font-bold text-slate-700 space-y-3 max-w-2xl w-full px-2">
+                        <li class="flex items-center gap-3"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sky-400 text-white text-base font-black shrink-0">1</span><span>選取你的遊戲檔案（自動產生超短網址）</span></li>
+                        <li class="flex items-center gap-3"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-400 text-white text-base font-black shrink-0">2</span><span>可按【先試玩一下】確認遊戲沒問題</span></li>
+                        <li class="flex items-center gap-3"><span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-400 text-white text-base font-black shrink-0">3</span><span>點【複製短網址】直接貼到 Padlet 交作業！</span></li>
                     </ol>
                 </div>
 
-                <!-- 已上傳：作品確認卡 -->
-                <div id="loaded-state" class="hidden flex-1 flex flex-col p-4 sm:p-5 gap-3">
-                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-2xl bg-white border-2 border-emerald-200 flex items-center justify-center text-2xl shrink-0">🎮</div>
+                <!-- 已上傳：大字體作品確認卡 -->
+                <div id="loaded-state" class="hidden flex-1 flex flex-col justify-center p-5 sm:p-8 gap-4 sm:gap-5 max-w-5xl w-full mx-auto">
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white border-2 border-emerald-200 flex items-center justify-center text-3xl sm:text-4xl shrink-0">🎮</div>
                         <div class="min-w-0 flex-1">
-                            <p id="file-name" class="text-sm sm:text-base font-black text-emerald-900 truncate">遊戲檔案</p>
-                            <p id="file-meta" class="text-xs font-bold text-slate-500"></p>
+                            <p id="file-name" class="text-xl sm:text-2xl font-black text-emerald-900 truncate">遊戲檔案</p>
+                            <p id="file-meta" class="text-sm sm:text-base font-bold text-slate-500 mt-0.5"></p>
                         </div>
                     </div>
 
-                    <div id="health-badge" class="rounded-2xl p-3 text-xs sm:text-sm font-bold border-2 flex items-start gap-2"></div>
+                    <div id="health-badge" class="rounded-2xl p-4 text-base sm:text-lg font-bold border-2 flex items-start gap-2.5"></div>
 
-                    <div class="flex flex-col sm:flex-row gap-2.5">
-                        <button onclick="openTrial()" class="candy-btn flex-1 py-2.5 px-4 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black rounded-2xl border-2 border-amber-500 shadow-[0_4px_0_#D97706] flex items-center justify-center gap-2 text-sm sm:text-base">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button onclick="openTrial()" class="candy-btn flex-1 py-3.5 px-6 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black rounded-2xl border-2 border-amber-500 shadow-[0_4px_0_#D97706] flex items-center justify-center gap-2.5 text-lg sm:text-xl">
                             <i class="fa-solid fa-play"></i><span>先試玩一下</span>
                         </button>
-                        <label for="file-input" class="candy-btn cursor-pointer py-2.5 px-4 bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold rounded-2xl border-2 border-sky-300 flex items-center justify-center gap-2 text-sm">
+                        <label for="file-input" class="candy-btn cursor-pointer py-3.5 px-6 bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold rounded-2xl border-2 border-sky-300 flex items-center justify-center gap-2 text-base sm:text-lg">
                             <i class="fa-solid fa-arrows-rotate"></i><span>換一個檔案</span>
                         </label>
-                        <button id="code-toggle-btn" onclick="toggleCodeView()" class="candy-btn py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-2xl border-2 border-slate-200 flex items-center justify-center gap-2 text-sm">
+                        <button id="code-toggle-btn" onclick="toggleCodeView()" class="candy-btn py-3.5 px-6 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-2xl border-2 border-slate-200 flex items-center justify-center gap-2 text-base sm:text-lg">
                             <i class="fa-solid fa-code"></i><span>查看程式碼</span>
                         </button>
                     </div>
 
                     <!-- 自動產出的超短網址區塊 -->
-                    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3.5 space-y-2.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs sm:text-sm font-black text-emerald-900 flex items-center gap-1.5">
+                    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 sm:p-6 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-base sm:text-xl font-black text-emerald-900 flex items-center gap-2">
                                 <i class="fa-solid fa-link text-emerald-500"></i> 你的專屬遊戲短網址（直接貼到 Padlet）
                             </span>
-                            <span id="inline-url-status" class="text-[11px] font-bold text-sky-600">準備中...</span>
+                            <span id="inline-url-status" class="text-sm sm:text-base font-bold text-sky-600">準備中...</span>
                         </div>
-                        <div class="flex flex-col sm:flex-row gap-2">
+                        <div class="flex flex-col sm:flex-row gap-3">
                             <input type="text" id="inline-share-url" readonly
                                 placeholder="⏳ 正在自動產生短網址..."
-                                class="flex-1 bg-white border-2 border-emerald-200 text-sky-700 font-mono text-xs sm:text-sm px-3 py-2 rounded-xl focus:outline-none select-all"
+                                class="flex-1 bg-white border-2 border-emerald-200 text-sky-700 font-mono text-base sm:text-xl font-bold px-4 py-3.5 rounded-2xl focus:outline-none select-all"
                                 onclick="if(this.value) this.select()">
                             <button id="inline-copy-btn" onclick="copyInlineShortUrl()" disabled
-                                class="candy-btn px-4 py-2 bg-slate-300 text-slate-500 font-black rounded-xl border-2 border-slate-300 flex items-center justify-center gap-1.5 text-sm shrink-0 transition-colors">
+                                class="candy-btn px-6 py-3.5 bg-slate-300 text-slate-500 font-black rounded-2xl border-2 border-slate-300 flex items-center justify-center gap-2 text-lg sm:text-xl shrink-0 transition-colors">
                                 <i class="fa-solid fa-spinner fa-spin"></i>
                                 <span>產生中...</span>
                             </button>
                         </div>
                     </div>
 
-                    <div id="code-view-box" class="hidden flex-1 min-h-[180px] flex flex-col">
+                    <div id="code-view-box" class="hidden flex-1 min-h-[200px] flex flex-col">
                         <textarea id="code-editor"
-                            class="flex-1 w-full bg-slate-50 border-2 border-slate-200 rounded-2xl text-slate-700 font-mono text-xs p-3 resize-none focus:outline-none focus:bg-white leading-relaxed select-text"
+                            class="flex-1 w-full bg-slate-50 border-2 border-slate-200 rounded-2xl text-slate-700 font-mono text-sm p-4 resize-none focus:outline-none focus:bg-white leading-relaxed select-text"
                             spellcheck="false"></textarea>
                     </div>
                 </div>
@@ -564,11 +564,11 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             const status = currentFileInfo.status || 'ok';
             const note = currentFileInfo.note || '程式碼健檢正常';
             if (status === 'ok') {
-                badge.className = 'rounded-2xl p-3 text-xs sm:text-sm font-bold border-2 flex items-start gap-2 bg-emerald-50 border-emerald-200 text-emerald-800';
-                badge.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i><span></span>';
+                badge.className = 'rounded-2xl p-4 text-base sm:text-lg font-bold border-2 flex items-start gap-2.5 bg-emerald-50 border-emerald-200 text-emerald-800';
+                badge.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xl"></i><span></span>';
             } else {
-                badge.className = 'rounded-2xl p-3 text-xs sm:text-sm font-bold border-2 flex items-start gap-2 bg-amber-50 border-amber-300 text-amber-800';
-                badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-500 mt-0.5"></i><span></span>';
+                badge.className = 'rounded-2xl p-4 text-base sm:text-lg font-bold border-2 flex items-start gap-2.5 bg-amber-50 border-amber-300 text-amber-800';
+                badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-500 mt-1 text-xl"></i><span></span>';
             }
             badge.querySelector('span').textContent = note;
         }
@@ -715,9 +715,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
                 inlineInput.value = '';
                 inlineInput.placeholder = '⏳ 正在自動產生短網址，請稍等 1～2 秒...';
                 inlineStatus.textContent = '產生中...';
-                inlineStatus.className = 'text-[11px] font-bold text-sky-600';
+                inlineStatus.className = 'text-sm sm:text-base font-bold text-sky-600';
                 inlineBtn.disabled = true;
-                inlineBtn.className = 'candy-btn px-4 py-2 bg-slate-300 text-slate-500 font-black rounded-xl border-2 border-slate-300 flex items-center justify-center gap-1.5 text-sm shrink-0 transition-colors';
+                inlineBtn.className = 'candy-btn px-6 py-3.5 bg-slate-300 text-slate-500 font-black rounded-2xl border-2 border-slate-300 flex items-center justify-center gap-2 text-lg sm:text-xl shrink-0 transition-colors';
                 inlineBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>產生中...</span>';
 
                 modalInput.value = '⏳ 正在產生專屬短網址，請稍等 1～2 秒...';
@@ -730,9 +730,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             } else if (state === 'ready') {
                 inlineInput.value = payload;
                 inlineStatus.textContent = `已完成（僅 ${payload.length} 字元）`;
-                inlineStatus.className = 'text-[11px] font-bold text-emerald-600';
+                inlineStatus.className = 'text-sm sm:text-base font-bold text-emerald-600';
                 inlineBtn.disabled = false;
-                inlineBtn.className = 'candy-btn px-4 py-2 bg-emerald-400 hover:bg-emerald-500 text-white font-black rounded-xl border-2 border-emerald-500 shadow-[0_3px_0_#059669] flex items-center justify-center gap-1.5 text-sm shrink-0 transition-colors';
+                inlineBtn.className = 'candy-btn px-6 py-3.5 bg-emerald-400 hover:bg-emerald-500 text-white font-black rounded-2xl border-2 border-emerald-500 shadow-[0_4px_0_#059669] flex items-center justify-center gap-2 text-lg sm:text-xl shrink-0 transition-colors';
                 inlineBtn.innerHTML = '<i class="fa-regular fa-copy"></i> <span>複製短網址</span>';
                 inlineBtn.onclick = copyInlineShortUrl;
 
@@ -748,9 +748,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
                 inlineInput.value = '';
                 inlineInput.placeholder = '⚠️ 產生失敗，請按右側重試';
                 inlineStatus.textContent = '產生失敗';
-                inlineStatus.className = 'text-[11px] font-bold text-rose-500';
+                inlineStatus.className = 'text-sm sm:text-base font-bold text-rose-500';
                 inlineBtn.disabled = false;
-                inlineBtn.className = 'candy-btn px-4 py-2 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black rounded-xl border-2 border-amber-500 shadow-[0_3px_0_#D97706] flex items-center justify-center gap-1.5 text-sm shrink-0 transition-colors';
+                inlineBtn.className = 'candy-btn px-6 py-3.5 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black rounded-2xl border-2 border-amber-500 shadow-[0_4px_0_#D97706] flex items-center justify-center gap-2 text-lg sm:text-xl shrink-0 transition-colors';
                 inlineBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> <span>重新產生</span>';
                 inlineBtn.onclick = () => ensureShortUrl(true);
 

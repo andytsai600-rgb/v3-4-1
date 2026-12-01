@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>邦導數學教室 - 程式碼上傳介面</title>
+    <!-- 引入 Tailwind CSS 進行快速美觀的排版 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts 圓潤可愛字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- LZ-String 壓縮函式庫（已內嵌，不依賴外部網路） -->
+    <script>
+var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});
+</script>
+    <!-- 引入 FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Zen Maru Gothic', 'Fredoka', 'Noto Sans TC', sans-serif;
+            background-color: #FFFBEB;
+            background-image: radial-gradient(#FDE68A 2px, transparent 2px);
+            background-size: 28px 28px;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #FEF3C7; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #F59E0B; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D97706; }
+        .candy-btn { transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1); }
+        .candy-btn:hover { transform: translateY(-2px) scale(1.02); }
+        .candy-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.15) !important; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(4deg); }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-6deg) scale(1); }
+            50% { transform: translateY(-14px) rotate(6deg) scale(1.08); }
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-float-slow { animation: floatSlow 5s ease-in-out infinite; }
+        .animate-wiggle { animation: wiggle 2s ease-in-out infinite; }
+        .animate-sparkle { animation: sparkle 2.5s ease-in-out infinite; }
+    </style>
+</head>
+<body class="text-slate-700 min-h-screen lg:h-screen flex flex-col lg:overflow-hidden select-none relative">
+
+    <!-- 背景漂浮可愛數學小圖案裝飾層 -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-45">
+        <span class="absolute top-20 left-6 text-3xl animate-float-slow" style="animation-delay: 0s;">📐</span>
+        <span class="absolute top-28 right-12 text-3xl animate-float-slow" style="animation-delay: 1.2s;">🎲</span>
+        <span class="absolute bottom-16 left-10 text-4xl animate-float-slow" style="animation-delay: 2.1s;">🧮</span>
+        <span class="absolute bottom-24 right-8 text-3xl animate-float-slow" style="animation-delay: 0.7s;">🚀</span>
+        <span class="absolute top-1/2 left-3 text-2xl text-amber-400 font-black animate-wiggle">➕</span>
+        <span class="absolute top-1/3 right-4 text-2xl text-sky-400 font-black animate-wiggle" style="animation-delay: 0.5s;">✖️</span>
+        <span class="absolute bottom-1/3 left-1/2 text-2xl text-rose-400 font-black animate-float">⭐</span>
+        <span class="absolute top-24 left-1/3 text-xl text-emerald-400 font-black animate-sparkle">➗</span>
+    </div>
+
+    <!-- ==================== 1. 頂部導覽列 ==================== -->
+    <header id="editor-header" class="bg-white/95 backdrop-blur-md border-b-4 border-amber-300 px-3 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm z-10 relative">
+        <div class="flex items-center gap-3 w-full sm:w-auto justify-center sm:justify-start">
+            <div class="relative shrink-0">
+                <div class="bg-gradient-to-br from-amber-400 to-orange-400 text-white w-11 h-11 sm:w-12 sm:h-12 rounded-2xl shadow-md border-2 border-white flex items-center justify-center animate-float">
+                    <i class="fa-solid fa-shapes text-xl sm:text-2xl"></i>
+                </div>
+                <span class="absolute -top-1.5 -right-1.5 text-sm animate-sparkle">✨</span>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="font-black text-xl sm:text-2xl tracking-wide text-amber-900">邦導數學教室</h1>
+                    <span class="hidden md:inline-flex items-center gap-1 bg-rose-100 text-rose-600 text-xs font-bold px-2.5 py-0.5 rounded-full border border-rose-200 animate-wiggle">
+                        <span>🎨</span> 創意遊戲展示區
+                    </span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-amber-700/80 mt-0.5 flex items-center gap-1">
+                    <span>💻</span> 程式碼上傳介面
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full sm:w-auto">
+            <label class="candy-btn cursor-pointer px-4 py-2.5 sm:px-5 sm:py-2.5 text-sm sm:text-base bg-sky-400 hover:bg-sky-500 text-white font-black rounded-2xl border-2 border-sky-500 shadow-[0_4px_0_#0284C7] flex items-center gap-2">
+                <i class="fa-solid fa-cloud-arrow-up text-base"></i>
+                <span>選取檔案</span>
+                <input type="file" id="file-input" accept=".html,.htm,text/html" class="hidden" onchange="handleFileUpload(event)">
+            </label>
+
+            <button onclick="openShareModal()" class="candy-btn px-4 py-2.5 sm:px-5 sm:py-2.5 text-sm sm:text-base bg-emerald-400 hover:bg-emerald-500 text-white font-black rounded-2xl border-2 border-emerald-500 shadow-[0_4px_0_#059669] flex items-center gap-2">
+                <i class="fa-solid fa-rocket text-base"></i>
+                <span>產生連結</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== 2. 創作與編輯主畫面 (單欄清爽上傳區) ==================== -->
+    <main id="editor-workspace" class="flex-1 flex flex-col items-center justify-center lg:overflow-hidden relative p-3 sm:p-6 z-10">
+        
+        <!-- 置中寬敞的程式碼上傳與確認卡片 -->
+        <div id="drop-zone" class="w-full max-w-3xl h-[360px] sm:h-[420px] lg:h-full max-h-[600px] flex flex-col rounded-3xl border-4 border-sky-200 bg-white shadow-lg overflow-hidden relative transition-colors">
+            <div class="bg-sky-100/80 px-4 py-3 border-b-2 border-sky-200 flex items-center justify-between text-xs sm:text-sm font-bold text-sky-800 shrink-0">
+                <div class="flex items-center gap-2">
+                    <span class="bg-sky-400 text-white w-7 h-7 rounded-xl flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-code"></i>
+                    </span>
+                    <span class="whitespace-nowrap">我的遊戲作品</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="line-count" class="bg-white px-3 py-1 rounded-full text-sky-600 border border-sky-200 whitespace-nowrap">0 行</span>
+                    <button onclick="clearCode()" class="hover:text-rose-500 bg-white hover:bg-rose-50 px-3 py-1 rounded-full border border-sky-200 transition flex items-center gap-1 whitespace-nowrap" title="清空程式碼">
+                        <i class="fa-solid fa-eraser"></i> 清空
+                    </button>
+                </div>
+            </div>
+
+            <div id="upload-body" class="flex-1 flex flex-col min-h-0 overflow-y-auto">
+
+                <!-- 尚未上傳：大型上傳區 -->
+                <div id="empty-state" class="flex-1 flex flex-col items-center justify-center p-5 sm:p-8 text-center gap-5">
+                    <label for="file-input" class="candy-btn cursor-pointer w-full max-w-md border-4 border-dashed border-sky-300 bg-sky-50 hover:bg-sky-100 rounded-3xl p-6 sm:p-8 flex flex-col items-center gap-2">
+                        <i class="fa-solid fa-folder-open text-5xl text-sky-400"></i>
+                        <span class="text-lg sm:text-xl font-black text-sky-800">點這裡選取你的遊戲檔案</span>
+                        <span class="text-xs sm:text-sm font-bold text-sky-600">.html 檔（從 Gemini Canvas 下載的遊戲）</span>
+                    </label>
+                    <ol class="text-left text-sm font-bold text-slate-600 space-y-1.5 max-w-md">
+                        <li><span class="inline-block w-6 h-6 rounded-full bg-sky-400 text-white text-center text-xs leading-6 mr-1.5">1</span>選取你的遊戲檔案（也可以直接拖進來）</li>
+                        <li><span class="inline-block w-6 h-6 rounded-full bg-amber-400 text-white text-center text-xs leading-6 mr-1.5">2</span>看「作品確認卡」，按【先試玩一下】確認沒問題</li>
+                        <li><span class="inline-block w-6 h-6 rounded-full bg-emerald-400 text-white text-center text-xs leading-6 mr-1.5">3</span>按右上角綠色【產生連結】，填寫後複製網址貼上 Padlet</li>
+                    </ol>
+                </div>
+
+                <!-- 已上傳：作品確認卡 -->
+                <div id="loaded-state" class="hidden flex-1 flex flex-col p-4 sm:p-5 gap-3">
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-white border-2 border-emerald-200 flex items-center justify-center text-2xl shrink-0">🎮</div>
+                        <div class="min-w-0 flex-1">
+                            <p id="file-name" class="text-sm sm:text-base font-black text-emerald-900 truncate">遊戲檔案</p>
+                            <p id="file-meta" class="text-xs font-bold text-slate-500"></p>
+                        </div>
+                    </div>
+
+                    <div id="health-badge" class="rounded-2xl p-3 text-xs sm:text-sm font-bold border-2 flex items-start gap-2"></div>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <button onclick="openTrial()" class="candy-btn flex-1 py-2.5 px-4 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black rounded-2xl border-2 border-amber-500 shadow-[0_4px_0_#D97706] flex items-center justify-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-play"></i><span>先試玩一下</span>
+                        </button>
+                        <label for="file-input" class="candy-btn cursor-pointer py-2.5 px-4 bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold rounded-2xl border-2 border-sky-300 flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-arrows-rotate"></i><span>換一個檔案</span>
+                        </label>
+                        <button id="code-toggle-btn" onclick="toggleCodeView()" class="candy-btn py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-2xl border-2 border-slate-200 flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-code"></i><span>查看程式碼</span>
+                        </button>
+                    </div>
+
+                    <p class="text-xs font-bold text-slate-600 bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+                        👉 確認沒問題後，按右上角綠色【產生連結】，填寫作品資訊並複製網址貼上 Padlet。
+                    </p>
+
+                    <div id="code-view-box" class="hidden flex-1 min-h-[180px] flex flex-col">
+                        <textarea id="code-editor"
+                            class="flex-1 w-full bg-slate-50 border-2 border-slate-200 rounded-2xl text-slate-700 font-mono text-xs p-3 resize-none focus:outline-none focus:bg-white leading-relaxed select-text"
+                            spellcheck="false"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 拖曳檔案覆蓋提示層 -->
+            <div id="drag-overlay" class="hidden absolute inset-0 bg-sky-400/90 backdrop-blur-sm flex flex-col items-center justify-center text-white p-6 text-center z-20">
+                <i class="fa-solid fa-cloud-arrow-up text-5xl mb-3 animate-bounce"></i>
+                <p class="text-xl font-black">放開手指，馬上載入遊戲！</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== 3. 純享遊玩模式 (從 Padlet 點擊連結進入時顯示) ==================== -->
+    <div id="player-mode-container" class="hidden fixed inset-0 w-screen h-screen bg-black z-50 flex flex-col">
+        <button id="toolbar-fab" onclick="setToolbarCollapsed(false)" class="hidden fixed bottom-3 right-3 z-50 w-11 h-11 rounded-full bg-white/90 border-2 border-amber-300 shadow-lg text-xl flex items-center justify-center" title="展開工具列">📐</button>
+        <div id="player-toolbar" class="fixed bottom-3 right-3 z-50 flex items-center gap-1.5 sm:gap-2 opacity-90 hover:opacity-100 transition-opacity duration-300 bg-white/95 backdrop-blur-md px-3 sm:px-3.5 py-1.5 rounded-full border-2 border-amber-300 shadow-lg max-w-[95vw]">
+            <span id="player-badge-text" class="text-xs font-black text-amber-900 truncate max-w-[130px] sm:max-w-xs">📐 邦導數學教室</span>
+            <div class="w-px h-3 bg-amber-300 shrink-0"></div>
+            <button id="view-notes-btn" onclick="openNotesModal()" class="text-xs font-black text-amber-600 hover:text-amber-800 flex items-center gap-1 px-1.5 py-0.5 shrink-0" title="查看作者的提示詞與創作過程">
+                <i class="fa-solid fa-book-open"></i>
+                <span>創作筆記</span>
+            </button>
+            <div class="w-px h-3 bg-amber-300 shrink-0"></div>
+            <button onclick="reloadPlayerGame()" class="text-xs font-bold text-sky-600 hover:text-sky-800 flex items-center gap-1 px-1.5 py-0.5 shrink-0" title="重新開始遊戲">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span class="hidden sm:inline">重玩</span>
+            </button>
+            <div class="w-px h-3 bg-amber-300 shrink-0"></div>
+            <button onclick="switchToEditorMode()" class="text-xs font-bold text-rose-500 hover:text-rose-700 flex items-center gap-1 px-1.5 py-0.5 shrink-0" title="檢視或修改這個遊戲的程式碼">
+                <i class="fa-solid fa-code"></i>
+                <span class="hidden sm:inline">程式碼</span>
+            </button>
+            <div class="w-px h-3 bg-amber-300 shrink-0"></div>
+            <button onclick="setToolbarCollapsed(true)" class="text-xs font-bold text-slate-500 hover:text-slate-700 px-1.5 py-0.5 shrink-0" title="收合工具列（避免擋住遊戲畫面）">
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+        </div>
+        <iframe id="player-frame" class="w-full h-full border-0 bg-white" sandbox="allow-scripts allow-forms allow-modals allow-pointer-lock allow-popups"></iframe>
+    </div>
+
+    <!-- ==================== 4. 分享連結與創作歷程填寫彈窗 ==================== -->
+    <div id="share-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white border-4 border-emerald-300 rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl transform transition-all my-auto max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-emerald-100 text-emerald-500 border-2 border-emerald-200 flex items-center justify-center text-xl sm:text-2xl shrink-0">
+                        🎉
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-xl font-black text-slate-800">記錄創作過程並產生連結</h3>
+                        <p id="modal-url-length" class="text-xs font-bold text-emerald-600">壓縮成功！</p>
+                    </div>
+                </div>
+                <button onclick="closeShareModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-lg transition shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- 學習歷程與作品標籤填寫區 -->
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 mb-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-black text-sky-800 flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen-nib text-sky-500"></i> 作品資訊與學習歷程（<span class="text-rose-500">* 全部必填</span>，免填姓名）
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">班級組別 <span class="text-rose-500">*</span></label>
+                        <input type="text" id="author-seat-input" oninput="refreshShareUrl()" placeholder="例如：807-第1組" maxlength="20"
+                            class="w-full bg-white border-2 border-sky-200 focus:border-sky-400 rounded-xl px-3 py-1.5 text-sm font-bold text-slate-700 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">遊戲名稱 <span class="text-rose-500">*</span></label>
+                        <input type="text" id="game-title-input" oninput="refreshShareUrl()" placeholder="例如：分數大作戰" maxlength="20"
+                            class="w-full bg-white border-2 border-sky-200 focus:border-sky-400 rounded-xl px-3 py-1.5 text-sm font-bold text-slate-700 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">🤖 我給 AI 的關鍵提示詞（Prompt） <span class="text-rose-500">*</span></label>
+                    <textarea id="prompt-record-input" oninput="refreshShareUrl()" rows="3" maxlength="1500"
+                        placeholder="請貼上或寫下你請 AI 幫你做遊戲時的指令..."
+                        class="w-full bg-white border-2 border-sky-200 focus:border-sky-400 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none resize-none"></textarea>
+                    <p id="prompt-count" class="text-[10px] font-bold text-slate-400 text-right">0 / 1500</p>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">💡 創作理念與修改心得 <span class="text-rose-500">*</span></label>
+                    <textarea id="process-record-input" oninput="refreshShareUrl()" rows="3" maxlength="800"
+                        placeholder="請寫下你的設計理念，或遇到什麼困難、怎麼修改解決..."
+                        class="w-full bg-white border-2 border-sky-200 focus:border-sky-400 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none resize-none"></textarea>
+                    <p id="process-count" class="text-[10px] font-bold text-slate-400 text-right">0 / 800</p>
+                </div>
+            </div>
+
+            <p id="share-status-hint" class="text-xs font-bold text-amber-700 mb-2 bg-amber-50 p-2 rounded-xl border border-amber-200">
+                🔒 請先完成上方所有 <span class="text-rose-500 font-black">* 必填欄位</span>，就會自動解鎖專屬分享網址喔！
+            </p>
+
+            <input type="text" id="share-url-input" readonly 
+                placeholder="🔒 完成上方填寫後，網址將自動出現在這裡..."
+                class="w-full bg-slate-100 border-2 border-slate-200 text-sky-700 font-mono text-xs p-2.5 rounded-xl mb-3 focus:outline-none select-all"
+                onclick="if(this.value) this.select()">
+
+            <!-- 超大檔案溫馨提醒 -->
+            <div id="modal-warning" class="hidden bg-amber-100 border-2 border-amber-300 text-amber-800 text-xs font-bold p-2.5 rounded-xl mb-3 flex items-start gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-amber-500 mt-0.5 text-base"></i>
+                <span id="modal-warning-text">網址很長！如果貼到 Padlet 打不開，可以請 Gemini 幫你「精簡程式碼並移除多餘註解」再重新上傳喔！</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button id="modal-copy-btn" onclick="copyFromModal()" class="candy-btn flex-1 py-2.5 sm:py-3 px-4 bg-slate-300 text-slate-500 font-black rounded-2xl border-2 border-slate-300 shadow-none flex items-center justify-center gap-2 text-sm sm:text-base transition-colors">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>請先完成上方欄位</span>
+                </button>
+                <button id="modal-native-share-btn" onclick="nativeShareFromModal()" class="candy-btn py-2.5 sm:py-3 px-4 bg-slate-100 text-slate-400 font-bold rounded-2xl border-2 border-slate-200 shadow-none flex items-center justify-center gap-2 text-sm transition-colors">
+                    <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                    <span>iPad 分享</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 5. 觀眾檢視「創作筆記」彈窗 ==================== -->
+    <div id="notes-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white border-4 border-amber-300 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl my-auto">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b-2 border-amber-100">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl border-2 border-amber-200">📝</span>
+                    <div>
+                        <h3 id="notes-modal-title" class="text-lg font-black text-amber-900">作者創作筆記</h3>
+                        <p id="notes-modal-seat" class="text-xs font-bold text-slate-500">邦導數學教室學習歷程</p>
+                    </div>
+                </div>
+                <button onclick="closeNotesModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-lg transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-sky-50/80 border-2 border-sky-200 rounded-2xl p-3.5">
+                    <h4 class="text-xs font-black text-sky-800 mb-1.5 flex items-center gap-1.5">
+                        <span>🤖</span> 給 AI 的關鍵提示詞（Prompt）：
+                    </h4>
+                    <p id="notes-prompt-display" class="text-xs sm:text-sm font-medium text-slate-700 whitespace-pre-wrap leading-relaxed bg-white p-3 rounded-xl border border-sky-100">（作者未填寫提示詞）</p>
+                </div>
+
+                <div class="bg-rose-50/80 border-2 border-rose-200 rounded-2xl p-3.5">
+                    <h4 class="text-xs font-black text-rose-800 mb-1.5 flex items-center gap-1.5">
+                        <span>💡</span> 創作理念與修改心得：
+                    </h4>
+                    <p id="notes-process-display" class="text-xs sm:text-sm font-medium text-slate-700 whitespace-pre-wrap leading-relaxed bg-white p-3 rounded-xl border border-rose-100">（作者未填寫創作理念）</p>
+                </div>
+            </div>
+
+            <button onclick="closeNotesModal()" class="candy-btn w-full mt-5 py-2.5 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black rounded-2xl border-2 border-amber-500 shadow-[0_4px_0_#D97706] text-sm">
+                繼續玩遊戲 🎮
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 5b. 上傳前「先試玩一下」視窗 ==================== -->
+    <div id="trial-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-white border-4 border-amber-300 rounded-3xl w-full max-w-4xl h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between gap-2 px-4 py-2.5 bg-amber-50 border-b-2 border-amber-200 shrink-0">
+                <span class="text-xs sm:text-sm font-black text-amber-900">▶ 試玩確認：這是你要交的遊戲嗎？</span>
+                <div class="flex items-center gap-2">
+                    <button onclick="reloadTrial()" class="text-xs font-bold text-sky-700 bg-white hover:bg-sky-50 border border-sky-200 rounded-full px-3 py-1"><i class="fa-solid fa-rotate-right"></i> 重玩</button>
+                    <button onclick="closeTrial()" class="text-xs font-black text-white bg-rose-400 hover:bg-rose-500 rounded-full px-3 py-1"><i class="fa-solid fa-xmark"></i> 關閉</button>
+                </div>
+            </div>
+            <iframe id="trial-frame" class="flex-1 w-full border-0 bg-white" sandbox="allow-scripts allow-forms allow-modals allow-pointer-lock allow-popups"></iframe>
+        </div>
+    </div>
+
+    <!-- ==================== 6. 自訂可愛提示訊息彈窗 (Toast) ==================== -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-white border-4 border-amber-300 px-5 py-3.5 rounded-3xl shadow-2xl z-50 hidden flex items-center gap-3.5 max-w-[92vw] sm:max-w-md transition-all">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-500 text-2xl shrink-0"></i>
+        <div>
+            <h4 id="toast-title" class="text-sm font-black text-slate-800">提示標題</h4>
+            <p id="toast-message" class="text-xs font-bold text-slate-500 mt-0.5 leading-snug">提示內容</p>
+        </div>
+    </div>
+
+    <!-- ==================== 核心邏輯腳本 ==================== -->
+    <script>
+        const codeEditor = document.getElementById('code-editor');
+        const lineCountEl = document.getElementById('line-count');
+        const dropZone = document.getElementById('drop-zone');
+        const dragOverlay = document.getElementById('drag-overlay');
+        const playerModeContainer = document.getElementById('player-mode-container');
+        const playerFrame = document.getElementById('player-frame');
+        const playerBadgeText = document.getElementById('player-badge-text');
+        // 網址長度門檻（字元）：請依 Padlet 實測結果調整
+        const URL_SOFT_LIMIT = 8000;   // 超過：提醒偏長
+        const URL_HARD_LIMIT = 25000;  // 超過：強烈建議精簡
+        let currentDecodedGameHtml = '';
+        let toolbarTimer;
+        let currentFileInfo = { name: '', status: '', note: '' };
+
+        // 讓遊戲在 sandbox（無 allow-same-origin）中使用 localStorage / sessionStorage 也不會當機
+        const STORAGE_SHIM = '<script>(function(){function mk(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}["localStorage","sessionStorage"].forEach(function(n){try{window[n].getItem("t")}catch(e){try{Object.defineProperty(window,n,{value:mk(),configurable:true})}catch(e2){}}})})();<\/script>';
+
+        function withStorageShim(html) {
+            if (/<head[^>]*>/i.test(html)) return html.replace(/<head[^>]*>/i, m => m + STORAGE_SHIM);
+            if (/<html[^>]*>/i.test(html)) return html.replace(/<html[^>]*>/i, m => m + STORAGE_SHIM);
+            return STORAGE_SHIM + html;
+        }
+
+        function tryDecompress(data) {
+            let text = null;
+            try { text = LZString.decompressFromEncodedURIComponent(data); } catch (e) {}
+            if (!text) {
+                try { text = LZString.decompressFromEncodedURIComponent(decodeURIComponent(data)); } catch (e) {}
+            }
+            return text;
+        }
+        let currentGameMetadata = { seat: '', title: '', prompt: '', process: '' };
+
+        // 1. 網頁載入時檢查網址是否有包含遊戲壓縮碼
+        window.addEventListener('DOMContentLoaded', () => {
+            checkUrlHashForGame();
+            setupDragAndDrop();
+            renderUploadState();
+        });
+
+        window.addEventListener('hashchange', () => {
+            checkUrlHashForGame();
+        });
+
+        function checkUrlHashForGame() {
+            const hash = window.location.hash;
+            if (hash && hash.startsWith('#game=')) {
+                const compressedData = hash.substring(6);
+                try {
+                    const decompressedText = tryDecompress(compressedData);
+                    if (!decompressedText) {
+                        showToast('讀取失敗', '這個網址不完整或被改過，請回到作者那裡重新複製完整網址！', 'error');
+                        return;
+                    }
+                    if (decompressedText) {
+                        let htmlContent = decompressedText;
+                        let badgeLabel = '📐 邦導數學教室';
+                        currentGameMetadata = { seat: '', title: '', prompt: '', process: '' };
+
+                        // 判斷是否為包含「班級座號、遊戲名稱與創作歷程」的 JSON 格式
+                        if (decompressedText.startsWith('{"v":2,')) {
+                            const payload = JSON.parse(decompressedText);
+                            htmlContent = payload.c || '';
+                            const seat = (payload.s || '').trim();
+                            const title = (payload.t || '').trim();
+                            const prompt = (payload.p || '').trim();
+                            const process = (payload.m || '').trim();
+
+                            currentGameMetadata = { seat, title, prompt, process };
+
+                            if (title && seat) {
+                                badgeLabel = `🎮《${title}》- ${seat}`;
+                            } else if (title) {
+                                badgeLabel = `🎮《${title}》`;
+                            } else if (seat) {
+                                badgeLabel = `🎮 作品 - ${seat}`;
+                            }
+                        }
+
+                        currentDecodedGameHtml = htmlContent;
+                        playerBadgeText.textContent = badgeLabel;
+                        document.title = title_for_tab(badgeLabel);
+                        enterPlayerMode(htmlContent);
+                        return;
+                    }
+                } catch (e) {
+                    console.error('解壓縮遊戲失敗:', e);
+                    showToast('讀取失敗', '網址可能不完整，請確認是否有完整複製網址喔！', 'error');
+                }
+            }
+        }
+
+        function title_for_tab(label) {
+            return label.replace(/^🎮\s*/, '') + ' | 邦導數學教室';
+        }
+
+        // 2. 進入與切換模式
+        function enterPlayerMode(htmlContent) {
+            playerFrame.srcdoc = withStorageShim(htmlContent);
+            playerModeContainer.classList.remove('hidden');
+            setToolbarCollapsed(false);
+            clearTimeout(toolbarTimer);
+            // 5 秒後自動收合工具列，避免擋住遊戲計時器
+            toolbarTimer = setTimeout(() => setToolbarCollapsed(true), 5000);
+        }
+
+        function setToolbarCollapsed(collapsed) {
+            clearTimeout(toolbarTimer);
+            document.getElementById('player-toolbar').classList.toggle('hidden', collapsed);
+            document.getElementById('toolbar-fab').classList.toggle('hidden', !collapsed);
+        }
+
+        function reloadPlayerGame() {
+            if (currentDecodedGameHtml) {
+                playerFrame.srcdoc = '';
+                setTimeout(() => {
+                    playerFrame.srcdoc = withStorageShim(currentDecodedGameHtml);
+                }, 50);
+            }
+        }
+
+        function switchToEditorMode() {
+            playerModeContainer.classList.add('hidden');
+            if (currentDecodedGameHtml) {
+                codeEditor.value = currentDecodedGameHtml;
+                currentFileInfo = { name: currentGameMetadata.title || '從分享連結載入的遊戲', status: 'ok', note: '這是從分享連結載入的作品，可以試玩或重新產生連結。' };
+                updateLineCount();
+            }
+            history.replaceState(null, null, window.location.pathname + window.location.search);
+            document.title = '邦導數學教室 - 程式碼上傳介面';
+        }
+
+        function openNotesModal() {
+            const { seat, title, prompt, process } = currentGameMetadata;
+            document.getElementById('notes-modal-title').textContent = title ? `《${title}》創作筆記` : '作者創作筆記';
+            document.getElementById('notes-modal-seat').textContent = seat ? `創作者班級組別：${seat}` : '邦導數學教室學習歷程';
+            document.getElementById('notes-prompt-display').textContent = prompt || '（作者沒有填寫 AI 提示詞記錄）';
+            document.getElementById('notes-process-display').textContent = process || '（作者沒有填寫創作過程與心得）';
+            document.getElementById('notes-modal').classList.remove('hidden');
+        }
+
+        function closeNotesModal() {
+            document.getElementById('notes-modal').classList.add('hidden');
+        }
+
+        // 3. 監聽程式碼輸入與更新行數
+        codeEditor.addEventListener('input', () => {
+            updateLineCount();
+        });
+
+        function updateCounts() {
+            const p = document.getElementById('prompt-record-input').value.length;
+            const m = document.getElementById('process-record-input').value.length;
+            document.getElementById('prompt-count').textContent = p + ' / 1500';
+            document.getElementById('process-count').textContent = m + ' / 800';
+        }
+
+        function updateLineCount() {
+            const text = codeEditor.value;
+            const lines = text ? text.split('\n').length : 0;
+            lineCountEl.textContent = `${lines.toLocaleString()} 行`;
+            renderUploadState();
+        }
+
+        function renderUploadState() {
+            const code = codeEditor.value;
+            const has = code.trim().length > 0;
+            document.getElementById('empty-state').classList.toggle('hidden', has);
+            document.getElementById('loaded-state').classList.toggle('hidden', !has);
+            if (!has) return;
+
+            const lines = code.split('\n').length;
+            const kb = (new Blob([code]).size / 1024).toFixed(1);
+            document.getElementById('file-name').textContent = currentFileInfo.name || '貼上的程式碼';
+            document.getElementById('file-meta').textContent = `${lines.toLocaleString()} 行・${kb} KB`;
+
+            const badge = document.getElementById('health-badge');
+            const status = currentFileInfo.status || 'ok';
+            const note = currentFileInfo.note || '程式碼健檢正常';
+            if (status === 'ok') {
+                badge.className = 'rounded-2xl p-3 text-xs sm:text-sm font-bold border-2 flex items-start gap-2 bg-emerald-50 border-emerald-200 text-emerald-800';
+                badge.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i><span></span>';
+            } else {
+                badge.className = 'rounded-2xl p-3 text-xs sm:text-sm font-bold border-2 flex items-start gap-2 bg-amber-50 border-amber-300 text-amber-800';
+                badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-500 mt-0.5"></i><span></span>';
+            }
+            badge.querySelector('span').textContent = note;
+        }
+
+        function toggleCodeView() {
+            const box = document.getElementById('code-view-box');
+            const hidden = box.classList.toggle('hidden');
+            document.querySelector('#code-toggle-btn span').textContent = hidden ? '查看程式碼' : '收起程式碼';
+        }
+
+        function openTrial() {
+            const code = codeEditor.value.trim();
+            if (!code) return;
+            document.getElementById('trial-frame').srcdoc = withStorageShim(code);
+            document.getElementById('trial-modal').classList.remove('hidden');
+        }
+
+        function reloadTrial() {
+            const code = codeEditor.value.trim();
+            const frame = document.getElementById('trial-frame');
+            frame.srcdoc = '';
+            setTimeout(() => { frame.srcdoc = withStorageShim(code); }, 50);
+        }
+
+        function closeTrial() {
+            document.getElementById('trial-frame').srcdoc = '';
+            document.getElementById('trial-modal').classList.add('hidden');
+        }
+
+        function clearCode() {
+            codeEditor.value = '';
+            currentFileInfo = { name: '', status: '', note: '' };
+            ['author-seat-input', 'game-title-input', 'prompt-record-input', 'process-record-input', 'share-url-input']
+                .forEach(id => { document.getElementById(id).value = ''; });
+            updateCounts();
+            updateLineCount();
+            showToast('已清空', '畫面已經清空，可以上傳下一個遊戲囉！', 'success');
+        }
+
+        // 4. 處理 iPad / 電腦檔案上傳、拖曳與【自動健檢小幫手】
+        function setupDragAndDrop() {
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }, false);
+            });
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => {
+                    dragOverlay.classList.remove('hidden');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => {
+                    dragOverlay.classList.add('hidden');
+                }, false);
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                const files = e.dataTransfer.files;
+                if (files && files.length > 0) {
+                    readHtmlFile(files[0]);
+                }
+            }, false);
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            readHtmlFile(file);
+            event.target.value = '';
+        }
+
+        function runCodeHealthCheck(code, fileName) {
+            const trimmed = code.trim();
+            if (!trimmed) {
+                showToast('⚠️ 檔案是空的喔！', '你上傳的檔案裡面沒有任何程式碼，請回 Gemini 重新下載一次。', 'error');
+                return { ok: false };
+            }
+
+            const lowerCode = trimmed.toLowerCase();
+            const hasHtmlStructure = lowerCode.includes('<html') || lowerCode.includes('<body') || lowerCode.includes('<canvas') || lowerCode.includes('<script');
+            if (!hasHtmlStructure) {
+                showToast('⚠️ 檔案格式好像不對喔！', '這份檔案看起來不像網頁遊戲程式碼，請確認是否選錯檔案了！', 'warning');
+                return { ok: true, status: 'warn', note: '這份檔案看起來不像網頁遊戲，請確認有沒有選錯檔案。' };
+            }
+
+            if (lowerCode.includes('<html') && !lowerCode.includes('</html>')) {
+                showToast('🩺 健檢提醒：程式碼可能不完整', '檔案結尾缺少 </html>，可能是下載時中斷了，如果遊戲無法執行請回 Gemini 重新下載！', 'warning');
+                return { ok: true, status: 'warn', note: '檔案結尾缺少 </html>，可能下載時中斷了。請按【先試玩一下】確認；不能玩的話，請回 Gemini 重新下載。' };
+            }
+
+            showToast('上傳成功！', `已載入「${fileName}」，程式碼健檢正常！`, 'success');
+            return { ok: true, status: 'ok', note: '程式碼健檢正常。建議再按【先試玩一下】確認是你要交的遊戲。' };
+        }
+
+        function readHtmlFile(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const content = e.target.result || '';
+                const result = runCodeHealthCheck(content, file.name);
+                if (result.ok) {
+                    codeEditor.value = content;
+                    currentFileInfo = { name: file.name, status: result.status, note: result.note };
+                    updateLineCount();
+                }
+            };
+            reader.onerror = function() {
+                showToast('讀取錯誤', '無法讀取這個檔案，請再試一次！', 'error');
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        // 5. 雙重壓縮瘦身引擎：精簡 HTML/CSS/JS 多餘空白與註解
+        function minifyHtmlForUrl(html) {
+            try {
+                return html
+                    .replace(/<!--[\s\S]*?-->/g, '') // 移除 HTML 註解
+                    .replace(/^\s+|\s+$/gm, '')      // 移除每行前後空白
+                    .replace(/\n{2,}/g, '\n');       // 合併多餘空行（保留單一換行避免單行註解 // 誤傷）
+            } catch (e) {
+                return html;
+            }
+        }
+
+        // 6. 產生分享連結與必填欄位防呆鎖定
+        function openShareModal() {
+            const rawCode = codeEditor.value.trim();
+            if (!rawCode) {
+                showToast('還沒有程式碼喔！', '請先點擊藍色【選取檔案】上傳你的 .html 遊戲檔案！', 'warning');
+                return;
+            }
+            document.getElementById('share-modal').classList.remove('hidden');
+            refreshShareUrl();
+        }
+
+        function validateRequiredFields(focusMissing = false) {
+            const fields = [
+                { id: 'author-seat-input', name: '班級組別' },
+                { id: 'game-title-input', name: '遊戲名稱' },
+                { id: 'prompt-record-input', name: '給 AI 的關鍵提示詞' },
+                { id: 'process-record-input', name: '創作理念與修改心得' }
+            ];
+
+            for (const field of fields) {
+                const el = document.getElementById(field.id);
+                if (!el.value.trim()) {
+                    if (focusMissing) {
+                        el.focus();
+                        el.classList.add('border-rose-400', 'bg-rose-50');
+                        setTimeout(() => el.classList.remove('border-rose-400', 'bg-rose-50'), 1500);
+                        showToast('⚠️ 還有欄位沒填寫喔！', `請先填寫「${field.name}」，所有欄位完成後才能產出分享網址！`, 'warning');
+                    }
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function refreshShareUrl() {
+            const rawCode = codeEditor.value.trim();
+            if (!rawCode) return;
+
+            const shareInput = document.getElementById('share-url-input');
+            const lengthLabel = document.getElementById('modal-url-length');
+            const warningBox = document.getElementById('modal-warning');
+            const statusHint = document.getElementById('share-status-hint');
+            const copyBtn = document.getElementById('modal-copy-btn');
+            const nativeShareBtn = document.getElementById('modal-native-share-btn');
+
+            updateCounts();
+            const isAllFilled = validateRequiredFields(false);
+
+            if (!isAllFilled) {
+                shareInput.value = '';
+                lengthLabel.textContent = '尚有必填欄位未完成';
+                lengthLabel.className = 'text-xs font-bold text-rose-500';
+                statusHint.innerHTML = '🔒 請先完成上方所有 <span class="text-rose-500 font-black">* 必填欄位</span>，就會自動解鎖專屬分享網址喔！';
+                warningBox.classList.add('hidden');
+
+                copyBtn.className = 'candy-btn flex-1 py-2.5 sm:py-3 px-4 bg-slate-300 text-slate-500 font-black rounded-2xl border-2 border-slate-300 shadow-none flex items-center justify-center gap-2 text-sm sm:text-base transition-colors';
+                copyBtn.innerHTML = '<i class="fa-solid fa-lock"></i> <span>請先完成上方欄位</span>';
+
+                nativeShareBtn.className = 'candy-btn py-2.5 sm:py-3 px-4 bg-slate-100 text-slate-400 font-bold rounded-2xl border-2 border-slate-200 shadow-none flex items-center justify-center gap-2 text-sm transition-colors';
+                return;
+            }
+
+            const minifiedCode = minifyHtmlForUrl(rawCode);
+            const seatVal = document.getElementById('author-seat-input').value.trim();
+            const titleVal = document.getElementById('game-title-input').value.trim();
+            const promptVal = document.getElementById('prompt-record-input').value.trim();
+            const processVal = document.getElementById('process-record-input').value.trim();
+
+            const dataToCompress = JSON.stringify({
+                v: 2,
+                s: seatVal,
+                t: titleVal,
+                p: promptVal,
+                m: processVal,
+                c: minifiedCode
+            });
+
+            const compressed = LZString.compressToEncodedURIComponent(dataToCompress);
+            const baseUrl = window.location.origin + window.location.pathname;
+            const shareUrl = `${baseUrl}#game=${compressed}`;
+
+            shareInput.value = shareUrl;
+            const originalLines = rawCode.split('\n').length;
+            const ratio = Math.round((1 - (shareUrl.length / rawCode.length)) * 100);
+            const ratioText = ratio > 0 ? `瘦身 ${ratio}%` : '網址比原檔略長';
+            lengthLabel.textContent = `已解鎖！原始 ${originalLines} 行 ➔ ${ratioText}（網址共 ${shareUrl.length.toLocaleString()} 字元）`;
+            lengthLabel.className = 'text-xs font-bold text-emerald-600';
+            statusHint.innerHTML = '✅ 太棒了！你的遊戲與創作理念已打包完成，點擊下方按鈕複製並貼上 <span class="text-rose-500 font-black">Padlet</span> 吧！';
+
+            copyBtn.className = 'candy-btn flex-1 py-2.5 sm:py-3 px-4 bg-emerald-400 hover:bg-emerald-500 text-white font-black rounded-2xl border-2 border-emerald-500 shadow-[0_4px_0_#059669] flex items-center justify-center gap-2 text-sm sm:text-base transition-colors';
+            copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> <span>點我複製網址</span>';
+
+            nativeShareBtn.className = 'candy-btn py-2.5 sm:py-3 px-4 bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold rounded-2xl border-2 border-sky-300 shadow-[0_4px_0_#7DD3FC] flex items-center justify-center gap-2 text-sm transition-colors';
+
+            const warnText = document.getElementById('modal-warning-text');
+            if (shareUrl.length > URL_HARD_LIMIT) {
+                warnText.textContent = `網址非常長（${shareUrl.length.toLocaleString()} 字元），貼到 Padlet 很可能打不開！請請 Gemini「精簡程式碼並移除多餘註解與不必要的特效」，再重新下載上傳。`;
+                warningBox.classList.remove('hidden');
+            } else if (shareUrl.length > URL_SOFT_LIMIT) {
+                warnText.textContent = `網址偏長（${shareUrl.length.toLocaleString()} 字元）。貼到 Padlet 後請先自己點開測試；打不開的話，請 Gemini 幫你精簡程式碼再上傳。`;
+                warningBox.classList.remove('hidden');
+            } else {
+                warningBox.classList.add('hidden');
+            }
+        }
+
+        function closeShareModal() {
+            document.getElementById('share-modal').classList.add('hidden');
+        }
+
+        function copyFromModal() {
+            if (!validateRequiredFields(true)) return;
+
+            const shareInput = document.getElementById('share-url-input');
+            shareInput.select();
+            shareInput.setSelectionRange(0, shareInput.value.length);
+
+            const onSuccess = () => {
+                const copyBtn = document.getElementById('modal-copy-btn');
+                const originalHtml = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> <span>複製成功！快去貼上 Padlet</span>';
+                copyBtn.classList.replace('bg-emerald-400', 'bg-amber-400');
+                copyBtn.classList.replace('border-emerald-500', 'border-amber-500');
+                showToast('複製成功！', '網址已複製，現在可以打開 Padlet 貼上交作業囉！', 'success');
+                setTimeout(() => {
+                    if (validateRequiredFields(false)) {
+                        copyBtn.innerHTML = originalHtml;
+                        copyBtn.classList.replace('bg-amber-400', 'bg-emerald-400');
+                        copyBtn.classList.replace('border-amber-500', 'border-emerald-500');
+                    }
+                }, 2500);
+            };
+            const onFail = () => {
+                showToast('請手動複製', '請長按上方網址框並選擇「全選 ➔ 拷貝」喔！', 'warning');
+            };
+            const legacyCopy = () => {
+                let ok = false;
+                try { ok = document.execCommand('copy'); } catch (e) {}
+                ok ? onSuccess() : onFail();
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareInput.value).then(onSuccess).catch(legacyCopy);
+            } else {
+                legacyCopy();
+            }
+        }
+
+        function nativeShareFromModal() {
+            if (!validateRequiredFields(true)) return;
+
+            const shareUrl = document.getElementById('share-url-input').value;
+            const titleVal = document.getElementById('game-title-input').value.trim();
+            if (navigator.share) {
+                navigator.share({
+                    title: titleVal ? `邦導數學教室 - ${titleVal}` : '邦導數學教室 - 我的遊戲作品',
+                    text: '快來玩我在邦導數學教室做的網頁遊戲！',
+                    url: shareUrl
+                }).catch(() => {});
+            } else {
+                copyFromModal();
+            }
+        }
+
+        // 7. 提示訊息彈窗控制
+        let toastTimer;
+        function showToast(title, message, type = 'success') {
+            const toast = document.getElementById('toast-notification');
+            const icon = document.getElementById('toast-icon');
+            const titleEl = document.getElementById('toast-title');
+            const msgEl = document.getElementById('toast-message');
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+
+            if (type === 'success') {
+                icon.className = 'fa-solid fa-circle-check text-emerald-500 text-2xl shrink-0';
+            } else if (type === 'warning') {
+                icon.className = 'fa-solid fa-circle-exclamation text-amber-500 text-2xl shrink-0';
+            } else {
+                icon.className = 'fa-solid fa-circle-xmark text-rose-500 text-2xl shrink-0';
+            }
+
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>

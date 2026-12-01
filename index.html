@@ -681,16 +681,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             reader.readAsText(file, 'UTF-8');
         }
 
-        // 5. 雙重壓縮瘦身引擎：精簡 HTML/CSS/JS 多餘空白與註解
+        // 5. 無損保留原始碼（不再以正則刪減換行，避免誤傷 JS 單行註解 // 與多行字串）
         function minifyHtmlForUrl(html) {
-            try {
-                return html
-                    .replace(/<!--[\s\S]*?-->/g, '') // 移除 HTML 註解
-                    .replace(/^\s+|\s+$/gm, '')      // 移除每行前後空白
-                    .replace(/\n{2,}/g, '\n');       // 合併多餘空行（保留單一換行避免單行註解 // 誤傷）
-            } catch (e) {
-                return html;
-            }
+            return html;
         }
 
         // 6. 自動上傳雲端並產生超短分享連結（上傳區與彈窗共用）

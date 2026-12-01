@@ -208,6 +208,18 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         <iframe id="player-frame" class="w-full h-full border-0 bg-white" sandbox="allow-scripts allow-forms allow-modals allow-pointer-lock allow-popups"></iframe>
     </div>
 
+    <!-- ==================== 3b. 短網址載入中遮罩 ==================== -->
+    <div id="loading-overlay" class="hidden fixed inset-0 bg-amber-50/95 backdrop-blur-sm z-50 flex flex-col items-center justify-center p-6 text-center">
+        <div class="bg-white border-4 border-amber-300 rounded-3xl p-6 sm:p-8 shadow-2xl max-w-sm w-full flex flex-col items-center gap-3">
+            <div class="w-16 h-16 rounded-2xl bg-amber-100 border-2 border-amber-200 flex items-center justify-center text-3xl animate-bounce">🎮</div>
+            <h3 id="loading-title" class="text-lg font-black text-amber-900">正在載入遊戲作品…</h3>
+            <p id="loading-desc" class="text-xs sm:text-sm font-bold text-slate-500">請稍等 1～2 秒，馬上就可以玩囉！</p>
+            <button id="loading-retry-btn" onclick="location.reload()" class="hidden candy-btn mt-2 px-5 py-2 bg-sky-400 hover:bg-sky-500 text-white font-black rounded-2xl border-2 border-sky-500 shadow-[0_4px_0_#0284C7] text-sm">
+                <i class="fa-solid fa-rotate-right mr-1"></i> 重新載入
+            </button>
+        </div>
+    </div>
+
     <!-- ==================== 4. 分享連結彈窗（極簡一鍵產出） ==================== -->
     <div id="share-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="bg-white border-4 border-emerald-300 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl transform transition-all my-auto">
@@ -317,12 +329,15 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         const playerModeContainer = document.getElementById('player-mode-container');
         const playerFrame = document.getElementById('player-frame');
         const playerBadgeText = document.getElementById('player-badge-text');
-        // 網址長度門檻（字元）：請依 Padlet 實測結果調整
-        const URL_SOFT_LIMIT = 8000;   // 超過：提醒偏長
-        const URL_HARD_LIMIT = 25000;  // 超過：強烈建議精簡
+        // Google Apps Script 短網址儲存端點
+        const GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyFXLFrwQvKBQnpF9oP7uxrF1MbYag9ExHXWntqVd35IYbfcZ-Mug67Ob4lY80nY_Ed/exec';
+        // 網址長度門檻（字元）：保留給舊版 #game= 相容用
+        const URL_SOFT_LIMIT = 8000;
+        const URL_HARD_LIMIT = 25000;
         let currentDecodedGameHtml = '';
         let toolbarTimer;
         let currentFileInfo = { name: '', status: '', note: '' };
+        let lastUploadedCache = { rawCode: '', shareUrl: '' };
 
         // 讓遊戲在 sandbox（無 allow-same-origin）中使用 localStorage / sessionStorage 也不會當機
         const STORAGE_SHIM = '<script>(function(){function mk(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}["localStorage","sessionStorage"].forEach(function(n){try{window[n].getItem("t")}catch(e){try{Object.defineProperty(window,n,{value:mk(),configurable:true})}catch(e2){}}})})();<\/script>';
@@ -343,16 +358,66 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         }
         let currentGameMetadata = { seat: '', title: '', prompt: '', process: '' };
 
-        // 1. 網頁載入時檢查網址是否有包含遊戲壓縮碼
+        // 1. 網頁載入時檢查網址是否有 ?id= 短代碼或舊版 #game= 壓縮碼
         window.addEventListener('DOMContentLoaded', () => {
-            checkUrlHashForGame();
+            checkUrlForGame();
             setupDragAndDrop();
             renderUploadState();
         });
 
         window.addEventListener('hashchange', () => {
-            checkUrlHashForGame();
+            checkUrlForGame();
         });
+
+        async function checkUrlForGame() {
+            const params = new URLSearchParams(window.location.search);
+            const gameId = (params.get('id') || '').trim();
+            if (gameId) {
+                await loadGameById(gameId);
+                return;
+            }
+            checkUrlHashForGame();
+        }
+
+        async function loadGameById(gameId) {
+            const overlay = document.getElementById('loading-overlay');
+            const titleEl = document.getElementById('loading-title');
+            const descEl = document.getElementById('loading-desc');
+            const retryBtn = document.getElementById('loading-retry-btn');
+
+            overlay.classList.remove('hidden');
+            titleEl.textContent = '正在載入遊戲作品…';
+            descEl.textContent = '請稍等 1～2 秒，馬上就可以玩囉！';
+            retryBtn.classList.add('hidden');
+
+            try {
+                const resp = await fetch(`${GAS_ENDPOINT}?id=${encodeURIComponent(gameId)}`, { method: 'GET', redirect: 'follow' });
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                const result = await resp.json();
+                if (!result || !result.ok || !result.data) {
+                    throw new Error((result && result.error) || '找不到這個遊戲作品');
+                }
+                const htmlContent = tryDecompress(result.data);
+                if (!htmlContent) {
+                    throw new Error('作品資料解壓縮失敗');
+                }
+                const cleanName = (result.fileName || '').replace(/\.html?$/i, '').trim();
+                const badgeLabel = cleanName ? `🎮 ${cleanName}` : '📐 邦導數學教室';
+                currentGameMetadata = { seat: '', title: cleanName, prompt: '', process: '' };
+                currentDecodedGameHtml = htmlContent;
+                playerBadgeText.textContent = badgeLabel;
+                document.getElementById('view-notes-btn').classList.add('hidden');
+                document.getElementById('view-notes-divider').classList.add('hidden');
+                document.title = title_for_tab(badgeLabel);
+                overlay.classList.add('hidden');
+                enterPlayerMode(htmlContent);
+            } catch (e) {
+                console.error('載入短網址作品失敗:', e);
+                titleEl.textContent = '作品載入失敗 😢';
+                descEl.textContent = '請確認網路連線正常，或請作者重新產生連結（' + (e.message || '連線逾時') + '）';
+                retryBtn.classList.remove('hidden');
+            }
+        }
 
         function checkUrlHashForGame() {
             const hash = window.location.hash;
@@ -441,7 +506,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
                 currentFileInfo = { name: currentGameMetadata.title || '從分享連結載入的遊戲', status: 'ok', note: '這是從分享連結載入的作品，可以試玩或重新產生連結。' };
                 updateLineCount();
             }
-            history.replaceState(null, null, window.location.pathname + window.location.search);
+            history.replaceState(null, null, window.location.pathname);
             document.title = '邦導數學教室 - 程式碼上傳介面';
         }
 
@@ -523,6 +588,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         function clearCode() {
             codeEditor.value = '';
             currentFileInfo = { name: '', status: '', note: '' };
+            lastUploadedCache = { rawCode: '', shareUrl: '' };
             document.getElementById('share-url-input').value = '';
             updateLineCount();
             showToast('已清空', '畫面已經清空，可以上傳下一個遊戲囉！', 'success');
@@ -616,7 +682,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             }
         }
 
-        // 6. 一鍵產生分享連結
+        // 6. 上傳雲端並產生超短分享連結
         function openShareModal() {
             const rawCode = codeEditor.value.trim();
             if (!rawCode) {
@@ -627,34 +693,81 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             refreshShareUrl();
         }
 
-        function refreshShareUrl() {
+        async function refreshShareUrl() {
             const rawCode = codeEditor.value.trim();
             if (!rawCode) return;
 
             const shareInput = document.getElementById('share-url-input');
             const lengthLabel = document.getElementById('modal-url-length');
             const warningBox = document.getElementById('modal-warning');
-
-            const minifiedCode = minifyHtmlForUrl(rawCode);
-            const compressed = LZString.compressToEncodedURIComponent(minifiedCode);
-            const baseUrl = window.location.origin + window.location.pathname;
-            const shareUrl = `${baseUrl}#game=${compressed}`;
-
-            shareInput.value = shareUrl;
+            const statusHint = document.getElementById('share-status-hint');
+            const copyBtn = document.getElementById('modal-copy-btn');
             const originalLines = rawCode.split('\n').length;
-            const ratio = Math.round((1 - (shareUrl.length / rawCode.length)) * 100);
-            const ratioText = ratio > 0 ? `瘦身 ${ratio}%` : '網址比原檔略長';
-            lengthLabel.textContent = `原始 ${originalLines} 行 ➔ ${ratioText}（網址共 ${shareUrl.length.toLocaleString()} 字元）`;
 
-            const warnText = document.getElementById('modal-warning-text');
-            if (shareUrl.length > URL_HARD_LIMIT) {
-                warnText.textContent = `網址非常長（${shareUrl.length.toLocaleString()} 字元），貼到 Padlet 很可能打不開！請請 Gemini「精簡程式碼並移除多餘註解與不必要的特效」，再重新下載上傳。`;
-                warningBox.classList.remove('hidden');
-            } else if (shareUrl.length > URL_SOFT_LIMIT) {
-                warnText.textContent = `網址偏長（${shareUrl.length.toLocaleString()} 字元）。貼到 Padlet 後請先自己點開測試；打不開的話，請 Gemini 幫你精簡程式碼再上傳。`;
-                warningBox.classList.remove('hidden');
-            } else {
-                warningBox.classList.add('hidden');
+            warningBox.classList.add('hidden');
+
+            // 同一份程式碼若已上傳過，直接重用剛剛的短網址
+            if (lastUploadedCache.rawCode === rawCode && lastUploadedCache.shareUrl) {
+                shareInput.value = lastUploadedCache.shareUrl;
+                lengthLabel.textContent = `已完成！原始 ${originalLines} 行 ➔ 超短連結（${lastUploadedCache.shareUrl.length} 字元）`;
+                lengthLabel.className = 'text-xs font-bold text-emerald-600';
+                statusHint.innerHTML = '✅ 請點擊下方按鈕複製網址並貼到 <span class="text-rose-500 font-black">Padlet</span> 連結欄，提示詞與創作心得請直接寫在 Padlet 貼文裡喔！';
+                copyBtn.disabled = false;
+                copyBtn.className = 'candy-btn w-full py-3 px-4 bg-emerald-400 hover:bg-emerald-500 text-white font-black rounded-2xl border-2 border-emerald-500 shadow-[0_4px_0_#059669] flex items-center justify-center gap-2 text-base transition-colors';
+                copyBtn.innerHTML = '<i class="fa-solid fa-link"></i> <span>點我複製遊戲網址</span>';
+                copyBtn.onclick = copyFromModal;
+                return;
+            }
+
+            // 進入上傳中狀態
+            shareInput.value = '⏳ 正在產生專屬短網址，請稍等 1～2 秒...';
+            lengthLabel.textContent = `正在上傳並壓縮（原始 ${originalLines} 行）...`;
+            lengthLabel.className = 'text-xs font-bold text-sky-600';
+            statusHint.innerHTML = '⏳ 正在將遊戲存進雲端並產生 <span class="text-sky-700 font-black">Padlet 專用超短網址</span>，請稍候...';
+            copyBtn.disabled = true;
+            copyBtn.className = 'candy-btn w-full py-3 px-4 bg-slate-300 text-slate-500 font-black rounded-2xl border-2 border-slate-300 shadow-none flex items-center justify-center gap-2 text-base transition-colors';
+            copyBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>正在產生短網址...</span>';
+
+            try {
+                const minifiedCode = minifyHtmlForUrl(rawCode);
+                const compressed = LZString.compressToEncodedURIComponent(minifiedCode);
+                const resp = await fetch(GAS_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        data: compressed,
+                        fileName: currentFileInfo.name || 'game.html'
+                    }),
+                    redirect: 'follow'
+                });
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                const result = await resp.json();
+                if (!result || !result.ok || !result.id) {
+                    throw new Error((result && result.error) || '伺服器未回傳作品編號');
+                }
+
+                const baseUrl = window.location.origin + window.location.pathname;
+                const shareUrl = `${baseUrl}?id=${result.id}`;
+                lastUploadedCache = { rawCode, shareUrl };
+
+                shareInput.value = shareUrl;
+                lengthLabel.textContent = `上傳成功！原始 ${originalLines} 行 ➔ 超短連結（僅 ${shareUrl.length} 字元）`;
+                lengthLabel.className = 'text-xs font-bold text-emerald-600';
+                statusHint.innerHTML = '✅ 太棒了！請點擊下方按鈕複製短網址並貼到 <span class="text-rose-500 font-black">Padlet</span> 連結欄，提示詞直接寫在 Padlet 貼文裡喔！';
+                copyBtn.disabled = false;
+                copyBtn.className = 'candy-btn w-full py-3 px-4 bg-emerald-400 hover:bg-emerald-500 text-white font-black rounded-2xl border-2 border-emerald-500 shadow-[0_4px_0_#059669] flex items-center justify-center gap-2 text-base transition-colors';
+                copyBtn.innerHTML = '<i class="fa-solid fa-link"></i> <span>點我複製遊戲網址</span>';
+                copyBtn.onclick = copyFromModal;
+            } catch (err) {
+                console.error('上傳短網址失敗:', err);
+                shareInput.value = '';
+                lengthLabel.textContent = '產生短網址失敗，請再試一次';
+                lengthLabel.className = 'text-xs font-bold text-rose-500';
+                statusHint.innerHTML = '⚠️ 暫時無法連線到雲端作品庫（' + (err.message || '網路不穩') + '），請點擊下方按鈕重試！';
+                copyBtn.disabled = false;
+                copyBtn.className = 'candy-btn w-full py-3 px-4 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black rounded-2xl border-2 border-amber-500 shadow-[0_4px_0_#D97706] flex items-center justify-center gap-2 text-base transition-colors';
+                copyBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> <span>重新產生短網址</span>';
+                copyBtn.onclick = refreshShareUrl;
             }
         }
 

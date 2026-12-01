@@ -130,9 +130,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
                         <span class="text-xs sm:text-sm font-bold text-sky-600">.html 檔（從 Gemini Canvas 下載的遊戲）</span>
                     </label>
                     <ol class="text-left text-sm font-bold text-slate-600 space-y-1.5 max-w-md">
-                        <li><span class="inline-block w-6 h-6 rounded-full bg-sky-400 text-white text-center text-xs leading-6 mr-1.5">1</span>選取你的遊戲檔案（也可以直接拖進來）</li>
-                        <li><span class="inline-block w-6 h-6 rounded-full bg-amber-400 text-white text-center text-xs leading-6 mr-1.5">2</span>看「作品確認卡」，按【先試玩一下】確認沒問題</li>
-                        <li><span class="inline-block w-6 h-6 rounded-full bg-emerald-400 text-white text-center text-xs leading-6 mr-1.5">3</span>按右上角綠色【產生連結】，複製網址貼上 Padlet（提示詞直接寫在 Padlet 貼文）</li>
+                        <li><span class="inline-block w-6 h-6 rounded-full bg-sky-400 text-white text-center text-xs leading-6 mr-1.5">1</span>選取你的遊戲檔案（自動產生超短網址）</li>
+                        <li><span class="inline-block w-6 h-6 rounded-full bg-amber-400 text-white text-center text-xs leading-6 mr-1.5">2</span>可按【先試玩一下】確認遊戲沒問題</li>
+                        <li><span class="inline-block w-6 h-6 rounded-full bg-emerald-400 text-white text-center text-xs leading-6 mr-1.5">3</span>點【複製短網址】直接貼到 Padlet 交作業！</li>
                     </ol>
                 </div>
 
@@ -160,9 +160,26 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
                         </button>
                     </div>
 
-                    <p class="text-xs font-bold text-slate-600 bg-amber-50 border border-amber-200 rounded-xl p-2.5">
-                        👉 確認沒問題後，按右上角綠色【產生連結】，複製網址貼到 Padlet 交作業！
-                    </p>
+                    <!-- 自動產出的超短網址區塊 -->
+                    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs sm:text-sm font-black text-emerald-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-link text-emerald-500"></i> 你的專屬遊戲短網址（直接貼到 Padlet）
+                            </span>
+                            <span id="inline-url-status" class="text-[11px] font-bold text-sky-600">準備中...</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="inline-share-url" readonly
+                                placeholder="⏳ 正在自動產生短網址..."
+                                class="flex-1 bg-white border-2 border-emerald-200 text-sky-700 font-mono text-xs sm:text-sm px-3 py-2 rounded-xl focus:outline-none select-all"
+                                onclick="if(this.value) this.select()">
+                            <button id="inline-copy-btn" onclick="copyInlineShortUrl()" disabled
+                                class="candy-btn px-4 py-2 bg-slate-300 text-slate-500 font-black rounded-xl border-2 border-slate-300 flex items-center justify-center gap-1.5 text-sm shrink-0 transition-colors">
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+                                <span>產生中...</span>
+                            </button>
+                        </div>
+                    </div>
 
                     <div id="code-view-box" class="hidden flex-1 min-h-[180px] flex flex-col">
                         <textarea id="code-editor"
@@ -338,6 +355,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         let toolbarTimer;
         let currentFileInfo = { name: '', status: '', note: '' };
         let lastUploadedCache = { rawCode: '', shareUrl: '' };
+        let uploadInFlight = null;
 
         // 讓遊戲在 sandbox（無 allow-same-origin）中使用 localStorage / sessionStorage 也不會當機
         const STORAGE_SHIM = '<script>(function(){function mk(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}["localStorage","sessionStorage"].forEach(function(n){try{window[n].getItem("t")}catch(e){try{Object.defineProperty(window,n,{value:mk(),configurable:true})}catch(e2){}}})})();<\/script>';
@@ -590,6 +608,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             currentFileInfo = { name: '', status: '', note: '' };
             lastUploadedCache = { rawCode: '', shareUrl: '' };
             document.getElementById('share-url-input').value = '';
+            document.getElementById('inline-share-url').value = '';
             updateLineCount();
             showToast('已清空', '畫面已經清空，可以上傳下一個遊戲囉！', 'success');
         }
@@ -661,7 +680,10 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
                 if (result.ok) {
                     codeEditor.value = content;
                     currentFileInfo = { name: file.name, status: result.status, note: result.note };
+                    lastUploadedCache = { rawCode: '', shareUrl: '' };
                     updateLineCount();
+                    // 上傳檔案後自動在背景產出超短網址
+                    ensureShortUrl();
                 }
             };
             reader.onerror = function() {
@@ -682,7 +704,124 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             }
         }
 
-        // 6. 上傳雲端並產生超短分享連結
+        // 6. 自動上傳雲端並產生超短分享連結（上傳區與彈窗共用）
+        function setShortUrlUiState(state, payload = '') {
+            const inlineInput = document.getElementById('inline-share-url');
+            const inlineStatus = document.getElementById('inline-url-status');
+            const inlineBtn = document.getElementById('inline-copy-btn');
+            const modalInput = document.getElementById('share-url-input');
+            const lengthLabel = document.getElementById('modal-url-length');
+            const statusHint = document.getElementById('share-status-hint');
+            const copyBtn = document.getElementById('modal-copy-btn');
+            const rawCode = codeEditor.value.trim();
+            const originalLines = rawCode ? rawCode.split('\n').length : 0;
+
+            if (state === 'loading') {
+                inlineInput.value = '';
+                inlineInput.placeholder = '⏳ 正在自動產生短網址，請稍等 1～2 秒...';
+                inlineStatus.textContent = '產生中...';
+                inlineStatus.className = 'text-[11px] font-bold text-sky-600';
+                inlineBtn.disabled = true;
+                inlineBtn.className = 'candy-btn px-4 py-2 bg-slate-300 text-slate-500 font-black rounded-xl border-2 border-slate-300 flex items-center justify-center gap-1.5 text-sm shrink-0 transition-colors';
+                inlineBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>產生中...</span>';
+
+                modalInput.value = '⏳ 正在產生專屬短網址，請稍等 1～2 秒...';
+                lengthLabel.textContent = `正在上傳並壓縮（原始 ${originalLines} 行）...`;
+                lengthLabel.className = 'text-xs font-bold text-sky-600';
+                statusHint.innerHTML = '⏳ 正在將遊戲存進雲端並產生 <span class="text-sky-700 font-black">Padlet 專用超短網址</span>，請稍候...';
+                copyBtn.disabled = true;
+                copyBtn.className = 'candy-btn w-full py-3 px-4 bg-slate-300 text-slate-500 font-black rounded-2xl border-2 border-slate-300 shadow-none flex items-center justify-center gap-2 text-base transition-colors';
+                copyBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>正在產生短網址...</span>';
+            } else if (state === 'ready') {
+                inlineInput.value = payload;
+                inlineStatus.textContent = `已完成（僅 ${payload.length} 字元）`;
+                inlineStatus.className = 'text-[11px] font-bold text-emerald-600';
+                inlineBtn.disabled = false;
+                inlineBtn.className = 'candy-btn px-4 py-2 bg-emerald-400 hover:bg-emerald-500 text-white font-black rounded-xl border-2 border-emerald-500 shadow-[0_3px_0_#059669] flex items-center justify-center gap-1.5 text-sm shrink-0 transition-colors';
+                inlineBtn.innerHTML = '<i class="fa-regular fa-copy"></i> <span>複製短網址</span>';
+                inlineBtn.onclick = copyInlineShortUrl;
+
+                modalInput.value = payload;
+                lengthLabel.textContent = `上傳成功！原始 ${originalLines} 行 ➔ 超短連結（僅 ${payload.length} 字元）`;
+                lengthLabel.className = 'text-xs font-bold text-emerald-600';
+                statusHint.innerHTML = '✅ 太棒了！請點擊下方按鈕複製短網址並貼到 <span class="text-rose-500 font-black">Padlet</span> 連結欄，提示詞直接寫在 Padlet 貼文裡喔！';
+                copyBtn.disabled = false;
+                copyBtn.className = 'candy-btn w-full py-3 px-4 bg-emerald-400 hover:bg-emerald-500 text-white font-black rounded-2xl border-2 border-emerald-500 shadow-[0_4px_0_#059669] flex items-center justify-center gap-2 text-base transition-colors';
+                copyBtn.innerHTML = '<i class="fa-solid fa-link"></i> <span>點我複製遊戲網址</span>';
+                copyBtn.onclick = copyFromModal;
+            } else if (state === 'error') {
+                inlineInput.value = '';
+                inlineInput.placeholder = '⚠️ 產生失敗，請按右側重試';
+                inlineStatus.textContent = '產生失敗';
+                inlineStatus.className = 'text-[11px] font-bold text-rose-500';
+                inlineBtn.disabled = false;
+                inlineBtn.className = 'candy-btn px-4 py-2 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black rounded-xl border-2 border-amber-500 shadow-[0_3px_0_#D97706] flex items-center justify-center gap-1.5 text-sm shrink-0 transition-colors';
+                inlineBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> <span>重新產生</span>';
+                inlineBtn.onclick = () => ensureShortUrl(true);
+
+                modalInput.value = '';
+                lengthLabel.textContent = '產生短網址失敗，請再試一次';
+                lengthLabel.className = 'text-xs font-bold text-rose-500';
+                statusHint.innerHTML = '⚠️ 暫時無法連線到雲端作品庫（' + (payload || '網路不穩') + '），請點擊下方按鈕重試！';
+                copyBtn.disabled = false;
+                copyBtn.className = 'candy-btn w-full py-3 px-4 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black rounded-2xl border-2 border-amber-500 shadow-[0_4px_0_#D97706] flex items-center justify-center gap-2 text-base transition-colors';
+                copyBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> <span>重新產生短網址</span>';
+                copyBtn.onclick = () => ensureShortUrl(true);
+            }
+        }
+
+        async function ensureShortUrl(force = false) {
+            const rawCode = codeEditor.value.trim();
+            if (!rawCode) return '';
+
+            document.getElementById('modal-warning').classList.add('hidden');
+
+            if (!force && lastUploadedCache.rawCode === rawCode && lastUploadedCache.shareUrl) {
+                setShortUrlUiState('ready', lastUploadedCache.shareUrl);
+                return lastUploadedCache.shareUrl;
+            }
+
+            if (uploadInFlight && !force) {
+                return uploadInFlight;
+            }
+
+            setShortUrlUiState('loading');
+
+            uploadInFlight = (async () => {
+                try {
+                    const minifiedCode = minifyHtmlForUrl(rawCode);
+                    const compressed = LZString.compressToEncodedURIComponent(minifiedCode);
+                    const resp = await fetch(GAS_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            data: compressed,
+                            fileName: currentFileInfo.name || 'game.html'
+                        }),
+                        redirect: 'follow'
+                    });
+                    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                    const result = await resp.json();
+                    if (!result || !result.ok || !result.id) {
+                        throw new Error((result && result.error) || '伺服器未回傳作品編號');
+                    }
+                    const baseUrl = window.location.origin + window.location.pathname;
+                    const shareUrl = `${baseUrl}?id=${result.id}`;
+                    lastUploadedCache = { rawCode, shareUrl };
+                    setShortUrlUiState('ready', shareUrl);
+                    return shareUrl;
+                } catch (err) {
+                    console.error('上傳短網址失敗:', err);
+                    setShortUrlUiState('error', err.message || '網路不穩');
+                    return '';
+                } finally {
+                    uploadInFlight = null;
+                }
+            })();
+
+            return uploadInFlight;
+        }
+
         function openShareModal() {
             const rawCode = codeEditor.value.trim();
             if (!rawCode) {
@@ -690,85 +829,46 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
                 return;
             }
             document.getElementById('share-modal').classList.remove('hidden');
-            refreshShareUrl();
+            ensureShortUrl();
         }
 
-        async function refreshShareUrl() {
-            const rawCode = codeEditor.value.trim();
-            if (!rawCode) return;
-
-            const shareInput = document.getElementById('share-url-input');
-            const lengthLabel = document.getElementById('modal-url-length');
-            const warningBox = document.getElementById('modal-warning');
-            const statusHint = document.getElementById('share-status-hint');
-            const copyBtn = document.getElementById('modal-copy-btn');
-            const originalLines = rawCode.split('\n').length;
-
-            warningBox.classList.add('hidden');
-
-            // 同一份程式碼若已上傳過，直接重用剛剛的短網址
-            if (lastUploadedCache.rawCode === rawCode && lastUploadedCache.shareUrl) {
-                shareInput.value = lastUploadedCache.shareUrl;
-                lengthLabel.textContent = `已完成！原始 ${originalLines} 行 ➔ 超短連結（${lastUploadedCache.shareUrl.length} 字元）`;
-                lengthLabel.className = 'text-xs font-bold text-emerald-600';
-                statusHint.innerHTML = '✅ 請點擊下方按鈕複製網址並貼到 <span class="text-rose-500 font-black">Padlet</span> 連結欄，提示詞與創作心得請直接寫在 Padlet 貼文裡喔！';
-                copyBtn.disabled = false;
-                copyBtn.className = 'candy-btn w-full py-3 px-4 bg-emerald-400 hover:bg-emerald-500 text-white font-black rounded-2xl border-2 border-emerald-500 shadow-[0_4px_0_#059669] flex items-center justify-center gap-2 text-base transition-colors';
-                copyBtn.innerHTML = '<i class="fa-solid fa-link"></i> <span>點我複製遊戲網址</span>';
-                copyBtn.onclick = copyFromModal;
-                return;
+        function copyTextToClipboard(text, inputEl, onSuccess, onFail) {
+            if (inputEl) {
+                inputEl.select();
+                inputEl.setSelectionRange(0, inputEl.value.length);
             }
-
-            // 進入上傳中狀態
-            shareInput.value = '⏳ 正在產生專屬短網址，請稍等 1～2 秒...';
-            lengthLabel.textContent = `正在上傳並壓縮（原始 ${originalLines} 行）...`;
-            lengthLabel.className = 'text-xs font-bold text-sky-600';
-            statusHint.innerHTML = '⏳ 正在將遊戲存進雲端並產生 <span class="text-sky-700 font-black">Padlet 專用超短網址</span>，請稍候...';
-            copyBtn.disabled = true;
-            copyBtn.className = 'candy-btn w-full py-3 px-4 bg-slate-300 text-slate-500 font-black rounded-2xl border-2 border-slate-300 shadow-none flex items-center justify-center gap-2 text-base transition-colors';
-            copyBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>正在產生短網址...</span>';
-
-            try {
-                const minifiedCode = minifyHtmlForUrl(rawCode);
-                const compressed = LZString.compressToEncodedURIComponent(minifiedCode);
-                const resp = await fetch(GAS_ENDPOINT, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        data: compressed,
-                        fileName: currentFileInfo.name || 'game.html'
-                    }),
-                    redirect: 'follow'
-                });
-                if (!resp.ok) throw new Error('HTTP ' + resp.status);
-                const result = await resp.json();
-                if (!result || !result.ok || !result.id) {
-                    throw new Error((result && result.error) || '伺服器未回傳作品編號');
-                }
-
-                const baseUrl = window.location.origin + window.location.pathname;
-                const shareUrl = `${baseUrl}?id=${result.id}`;
-                lastUploadedCache = { rawCode, shareUrl };
-
-                shareInput.value = shareUrl;
-                lengthLabel.textContent = `上傳成功！原始 ${originalLines} 行 ➔ 超短連結（僅 ${shareUrl.length} 字元）`;
-                lengthLabel.className = 'text-xs font-bold text-emerald-600';
-                statusHint.innerHTML = '✅ 太棒了！請點擊下方按鈕複製短網址並貼到 <span class="text-rose-500 font-black">Padlet</span> 連結欄，提示詞直接寫在 Padlet 貼文裡喔！';
-                copyBtn.disabled = false;
-                copyBtn.className = 'candy-btn w-full py-3 px-4 bg-emerald-400 hover:bg-emerald-500 text-white font-black rounded-2xl border-2 border-emerald-500 shadow-[0_4px_0_#059669] flex items-center justify-center gap-2 text-base transition-colors';
-                copyBtn.innerHTML = '<i class="fa-solid fa-link"></i> <span>點我複製遊戲網址</span>';
-                copyBtn.onclick = copyFromModal;
-            } catch (err) {
-                console.error('上傳短網址失敗:', err);
-                shareInput.value = '';
-                lengthLabel.textContent = '產生短網址失敗，請再試一次';
-                lengthLabel.className = 'text-xs font-bold text-rose-500';
-                statusHint.innerHTML = '⚠️ 暫時無法連線到雲端作品庫（' + (err.message || '網路不穩') + '），請點擊下方按鈕重試！';
-                copyBtn.disabled = false;
-                copyBtn.className = 'candy-btn w-full py-3 px-4 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black rounded-2xl border-2 border-amber-500 shadow-[0_4px_0_#D97706] flex items-center justify-center gap-2 text-base transition-colors';
-                copyBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> <span>重新產生短網址</span>';
-                copyBtn.onclick = refreshShareUrl;
+            const legacyCopy = () => {
+                let ok = false;
+                try { ok = document.execCommand('copy'); } catch (e) {}
+                ok ? onSuccess() : onFail();
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(onSuccess).catch(legacyCopy);
+            } else {
+                legacyCopy();
             }
+        }
+
+        function copyInlineShortUrl() {
+            const inlineInput = document.getElementById('inline-share-url');
+            if (!inlineInput.value) return;
+            copyTextToClipboard(
+                inlineInput.value,
+                inlineInput,
+                () => {
+                    const btn = document.getElementById('inline-copy-btn');
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>已複製！貼到 Padlet</span>';
+                    btn.classList.replace('bg-emerald-400', 'bg-amber-400');
+                    btn.classList.replace('border-emerald-500', 'border-amber-500');
+                    showToast('短網址複製成功！', '直接貼到 Padlet 的【連結】欄位，提示詞寫在貼文裡就好囉！', 'success');
+                    setTimeout(() => {
+                        btn.innerHTML = '<i class="fa-regular fa-copy"></i> <span>複製短網址</span>';
+                        btn.classList.replace('bg-amber-400', 'bg-emerald-400');
+                        btn.classList.replace('border-amber-500', 'border-emerald-500');
+                    }, 2500);
+                },
+                () => showToast('請手動複製', '請長按短網址框並選擇「全選 ➔ 拷貝」喔！', 'warning')
+            );
         }
 
         function closeShareModal() {

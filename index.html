@@ -283,9 +283,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
                     <i class="fa-solid fa-lock"></i>
                     <span>請先完成上方欄位</span>
                 </button>
-                <button id="modal-native-share-btn" onclick="nativeShareFromModal()" class="candy-btn py-2.5 sm:py-3 px-4 bg-slate-100 text-slate-400 font-bold rounded-2xl border-2 border-slate-200 shadow-none flex items-center justify-center gap-2 text-sm transition-colors">
-                    <i class="fa-solid fa-arrow-up-from-bracket"></i>
-                    <span>iPad 分享</span>
+                <button id="modal-copy-post-btn" onclick="copyPostTextFromModal()" class="candy-btn flex-1 py-2.5 sm:py-3 px-4 bg-slate-100 text-slate-400 font-black rounded-2xl border-2 border-slate-200 shadow-none flex items-center justify-center gap-2 text-sm sm:text-base transition-colors">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>② 複製貼文格式</span>
                 </button>
             </div>
         </div>
@@ -709,7 +709,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             const warningBox = document.getElementById('modal-warning');
             const statusHint = document.getElementById('share-status-hint');
             const copyBtn = document.getElementById('modal-copy-btn');
-            const nativeShareBtn = document.getElementById('modal-native-share-btn');
+            const copyPostBtn = document.getElementById('modal-copy-post-btn');
 
             updateCounts();
             const isAllFilled = validateRequiredFields(false);
@@ -724,7 +724,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
                 copyBtn.className = 'candy-btn flex-1 py-2.5 sm:py-3 px-4 bg-slate-300 text-slate-500 font-black rounded-2xl border-2 border-slate-300 shadow-none flex items-center justify-center gap-2 text-sm sm:text-base transition-colors';
                 copyBtn.innerHTML = '<i class="fa-solid fa-lock"></i> <span>請先完成上方欄位</span>';
 
-                nativeShareBtn.className = 'candy-btn py-2.5 sm:py-3 px-4 bg-slate-100 text-slate-400 font-bold rounded-2xl border-2 border-slate-200 shadow-none flex items-center justify-center gap-2 text-sm transition-colors';
+                copyPostBtn.className = 'candy-btn flex-1 py-2.5 sm:py-3 px-4 bg-slate-100 text-slate-400 font-black rounded-2xl border-2 border-slate-200 shadow-none flex items-center justify-center gap-2 text-sm sm:text-base transition-colors';
+                copyPostBtn.innerHTML = '<i class="fa-solid fa-lock"></i> <span>② 複製貼文格式</span>';
                 return;
             }
 
@@ -753,12 +754,13 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             const ratioText = ratio > 0 ? `瘦身 ${ratio}%` : '網址比原檔略長';
             lengthLabel.textContent = `已解鎖！原始 ${originalLines} 行 ➔ ${ratioText}（網址共 ${shareUrl.length.toLocaleString()} 字元）`;
             lengthLabel.className = 'text-xs font-bold text-emerald-600';
-            statusHint.innerHTML = '✅ 太棒了！你的遊戲與創作理念已打包完成，點擊下方按鈕複製並貼上 <span class="text-rose-500 font-black">Padlet</span> 吧！';
+            statusHint.innerHTML = '✅ 打包完成！請依序：<span class="text-emerald-700 font-black">① 複製網址貼進 Padlet 連結欄</span> ➔ <span class="text-sky-700 font-black">② 複製貼文格式貼進 Padlet 文字區</span>！';
 
             copyBtn.className = 'candy-btn flex-1 py-2.5 sm:py-3 px-4 bg-emerald-400 hover:bg-emerald-500 text-white font-black rounded-2xl border-2 border-emerald-500 shadow-[0_4px_0_#059669] flex items-center justify-center gap-2 text-sm sm:text-base transition-colors';
-            copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> <span>點我複製網址</span>';
+            copyBtn.innerHTML = '<i class="fa-solid fa-link"></i> <span>① 複製遊戲網址</span>';
 
-            nativeShareBtn.className = 'candy-btn py-2.5 sm:py-3 px-4 bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold rounded-2xl border-2 border-sky-300 shadow-[0_4px_0_#7DD3FC] flex items-center justify-center gap-2 text-sm transition-colors';
+            copyPostBtn.className = 'candy-btn flex-1 py-2.5 sm:py-3 px-4 bg-sky-400 hover:bg-sky-500 text-white font-black rounded-2xl border-2 border-sky-500 shadow-[0_4px_0_#0284C7] flex items-center justify-center gap-2 text-sm sm:text-base transition-colors';
+            copyPostBtn.innerHTML = '<i class="fa-regular fa-clipboard"></i> <span>② 複製貼文格式</span>';
 
             const warnText = document.getElementById('modal-warning-text');
             if (shareUrl.length > URL_HARD_LIMIT) {
@@ -786,13 +788,13 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             const onSuccess = () => {
                 const copyBtn = document.getElementById('modal-copy-btn');
                 const originalHtml = copyBtn.innerHTML;
-                copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> <span>複製成功！快去貼上 Padlet</span>';
+                copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> <span>已複製網址！貼到 Padlet 連結欄</span>';
                 copyBtn.classList.replace('bg-emerald-400', 'bg-amber-400');
                 copyBtn.classList.replace('border-emerald-500', 'border-amber-500');
-                showToast('複製成功！', '網址已複製，現在可以打開 Padlet 貼上交作業囉！', 'success');
+                showToast('① 網址複製成功！', '請貼到 Padlet 的【連結】欄位，再按②複製貼文格式喔！', 'success');
                 setTimeout(() => {
                     if (validateRequiredFields(false)) {
-                        copyBtn.innerHTML = originalHtml;
+                        copyBtn.innerHTML = '<i class="fa-solid fa-link"></i> <span>① 複製遊戲網址</span>';
                         copyBtn.classList.replace('bg-amber-400', 'bg-emerald-400');
                         copyBtn.classList.replace('border-amber-500', 'border-emerald-500');
                     }
@@ -814,19 +816,65 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             }
         }
 
-        function nativeShareFromModal() {
+        function buildPadletPostText() {
+            const seatVal = document.getElementById('author-seat-input').value.trim();
+            const titleVal = document.getElementById('game-title-input').value.trim();
+            const promptVal = document.getElementById('prompt-record-input').value.trim();
+            const processVal = document.getElementById('process-record-input').value.trim();
+
+            return [
+                `📌 班級組別：${seatVal}`,
+                `🎮 遊戲名稱：${titleVal}`,
+                '',
+                '🤖 給 AI 的關鍵提示詞（Prompt）：',
+                promptVal,
+                '',
+                '💡 創作理念與修改心得：',
+                processVal
+            ].join('\n');
+        }
+
+        function copyPostTextFromModal() {
             if (!validateRequiredFields(true)) return;
 
-            const shareUrl = document.getElementById('share-url-input').value;
-            const titleVal = document.getElementById('game-title-input').value.trim();
-            if (navigator.share) {
-                navigator.share({
-                    title: titleVal ? `邦導數學教室 - ${titleVal}` : '邦導數學教室 - 我的遊戲作品',
-                    text: '快來玩我在邦導數學教室做的網頁遊戲！',
-                    url: shareUrl
-                }).catch(() => {});
+            const postText = buildPadletPostText();
+
+            const onSuccess = () => {
+                const copyPostBtn = document.getElementById('modal-copy-post-btn');
+                copyPostBtn.innerHTML = '<i class="fa-solid fa-check"></i> <span>已複製！貼到 Padlet 文字區</span>';
+                copyPostBtn.classList.replace('bg-sky-400', 'bg-amber-400');
+                copyPostBtn.classList.replace('border-sky-500', 'border-amber-500');
+                showToast('② 貼文格式複製成功！', '請貼到 Padlet 貼文的文字區，老師跟同學就能直接看到囉！', 'success');
+                setTimeout(() => {
+                    if (validateRequiredFields(false)) {
+                        copyPostBtn.innerHTML = '<i class="fa-regular fa-clipboard"></i> <span>② 複製貼文格式</span>';
+                        copyPostBtn.classList.replace('bg-amber-400', 'bg-sky-400');
+                        copyPostBtn.classList.replace('border-amber-500', 'border-sky-500');
+                    }
+                }, 2500);
+            };
+            const onFail = () => {
+                showToast('複製失敗', '裝置暫時不支援自動複製，請手動複製上方文字喔！', 'warning');
+            };
+            const legacyCopy = () => {
+                let ok = false;
+                const ta = document.createElement('textarea');
+                ta.value = postText;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                ta.setSelectionRange(0, postText.length);
+                try { ok = document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+                ok ? onSuccess() : onFail();
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(postText).then(onSuccess).catch(legacyCopy);
             } else {
-                copyFromModal();
+                legacyCopy();
             }
         }
 
